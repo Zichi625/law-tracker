@@ -359,7 +359,7 @@ const TOOLBOX_TOOLS = [
     name: '權益自我健檢',
     desc: '7 大分類互動問答，檢視自己的勞動權益現況',
     href: 'tools-checkup.html',
-    available: false,
+    available: true,
     color: '#7d6a89',
     soft: '#eae7ec',
     icon: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'
@@ -781,6 +781,174 @@ function renderOvertimeResult(container, r) {
   source.rel = 'noopener noreferrer';
   source.textContent = '查看全國法規資料庫原文（勞動基準法第24條）→';
   container.appendChild(source);
+}
+
+const CHECKUP_OPTIONS = [
+  ['yes', '是'],
+  ['no', '否'],
+  ['unsure', '不確定'],
+  ['na', '不適用']
+];
+
+function renderCheckupToolPage(siteData) {
+  updatePageMeta(
+    '權益自我健檢｜職場勞基法情境速查',
+    '7大分類、14題互動問答，檢視自己的勞動權益現況，不做違法判定，提供白話說明與法條依據。'
+  );
+
+  const verifiedDateEl = document.getElementById('checkup-verified-date');
+  if (verifiedDateEl) verifiedDateEl.textContent = CALCULATORS_LAST_VERIFIED;
+
+  const checkupData = window.LAW_CHECKUP_DATA;
+  const questionsContainer = document.getElementById('checkup-questions');
+  const form = document.getElementById('checkup-form');
+  const resultPanel = document.getElementById('checkup-result');
+  if (!checkupData || !questionsContainer || !form || !resultPanel) return;
+
+  renderCheckupQuestions(questionsContainer, checkupData);
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const answers = {};
+    checkupData.questions.forEach(q => {
+      const checked = form.querySelector(`input[name="${q.id}"]:checked`);
+      answers[q.id] = checked ? checked.value : null;
+    });
+    const unanswered = checkupData.questions.filter(q => !answers[q.id]);
+    if (unanswered.length > 0) {
+      resultPanel.hidden = false;
+      resultPanel.innerHTML = `<p class="tool-error">還有 ${unanswered.length} 題尚未作答，請完成所有題目後再查看結果。</p>`;
+      resultPanel.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    renderCheckupResult(resultPanel, checkupData, answers, siteData.categories);
+    resultPanel.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+function renderCheckupQuestions(container, checkupData) {
+  container.innerHTML = '';
+  checkupData.categories.forEach(cat => {
+    const questions = checkupData.questions.filter(q => q.categoryId === cat.id);
+    if (questions.length === 0) return;
+
+    const section = document.createElement('div');
+    section.className = 'checkup-category';
+
+    const heading = document.createElement('h2');
+    heading.className = 'checkup-category-title';
+    heading.textContent = cat.name;
+    section.appendChild(heading);
+
+    questions.forEach(q => section.appendChild(createCheckupQuestionField(q)));
+    container.appendChild(section);
+  });
+}
+
+function createCheckupQuestionField(q) {
+  const wrapper = document.createElement('fieldset');
+  wrapper.className = 'checkup-question';
+
+  const legend = document.createElement('legend');
+  legend.className = 'checkup-question-text';
+  legend.textContent = q.question;
+  wrapper.appendChild(legend);
+
+  const options = document.createElement('div');
+  options.className = 'checkup-options';
+  CHECKUP_OPTIONS.forEach(([value, label]) => {
+    const optLabel = document.createElement('label');
+    optLabel.className = 'checkup-option';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = q.id;
+    input.value = value;
+    optLabel.appendChild(input);
+    optLabel.appendChild(document.createTextNode(label));
+    options.appendChild(optLabel);
+  });
+  wrapper.appendChild(options);
+
+  return wrapper;
+}
+
+function getCheckupBucket(question, answer) {
+  if (answer === question.goodAnswer) return 'confirmed';
+  if (answer === 'na') return 'learnMore';
+  return 'needsCheck';
+}
+
+function renderCheckupResult(container, checkupData, answers, categories) {
+  container.hidden = false;
+  container.innerHTML = '';
+
+  const buckets = { confirmed: [], needsCheck: [], learnMore: [] };
+  checkupData.questions.forEach(q => {
+    buckets[getCheckupBucket(q, answers[q.id])].push(q);
+  });
+
+  const summary = document.createElement('p');
+  summary.className = 'tool-result-sub';
+  summary.textContent = `已確認 ${buckets.confirmed.length} 項、需要進一步確認 ${buckets.needsCheck.length} 項、建議了解 ${buckets.learnMore.length} 項。這份結果僅供自我檢視參考，不代表公司一定合法或違法。`;
+  container.appendChild(summary);
+
+  appendCheckupBucket(container, '已確認的權益項目', buckets.confirmed, categories, false);
+  appendCheckupBucket(container, '需要進一步確認的項目', buckets.needsCheck, categories, true);
+  appendCheckupBucket(container, '建議了解的權益項目', buckets.learnMore, categories, true);
+
+  const officialNote = document.createElement('p');
+  officialNote.className = 'tool-caveat';
+  officialNote.textContent = '需要申訴或諮詢，可撥打勞動部1955勞工諮詢申訴專線（24小時），或洽工作所在地的縣市政府勞工局；涉及性別平等案件，也可洽地方政府性別工作平等會。';
+  container.appendChild(officialNote);
+}
+
+function appendCheckupBucket(container, title, questions, categories, showDetail) {
+  if (questions.length === 0) return;
+
+  const heading = document.createElement('h2');
+  heading.className = 'section-title';
+  heading.textContent = `${title}（${questions.length}）`;
+  container.appendChild(heading);
+
+  questions.forEach(q => {
+    const card = document.createElement('article');
+    card.className = 'item-card checkup-result-card';
+
+    const text = document.createElement('p');
+    text.className = 'myth-claim-text';
+    text.textContent = q.question;
+    card.appendChild(text);
+
+    if (showDetail) {
+      const explanation = document.createElement('p');
+      explanation.className = 'myth-explanation';
+      explanation.textContent = q.explanation;
+      card.appendChild(explanation);
+
+      const law = document.createElement('p');
+      law.className = 'myth-law';
+      law.textContent = `相關法條：${q.lawRefs}`;
+      card.appendChild(law);
+
+      const docs = document.createElement('p');
+      docs.className = 'myth-law';
+      docs.textContent = `建議確認的文件或紀錄：${q.docsToCheck}`;
+      card.appendChild(docs);
+
+      if (q.relatedCategoryId) {
+        const category = getCategoryById(categories, q.relatedCategoryId);
+        if (category) {
+          const link = document.createElement('a');
+          link.className = 'myth-link';
+          link.href = `category.html?cat=${encodeURIComponent(q.relatedCategoryId)}`;
+          link.textContent = `查看完整「${category.name}」整理 →`;
+          card.appendChild(link);
+        }
+      }
+    }
+
+    container.appendChild(card);
+  });
 }
 
 function createCardArrow() {
@@ -2310,6 +2478,8 @@ async function init() {
     renderSeveranceToolPage();
   } else if (page === 'tool-overtime') {
     renderOvertimeToolPage();
+  } else if (page === 'tool-checkup') {
+    renderCheckupToolPage(data);
   }
 
   if (location.hash) {

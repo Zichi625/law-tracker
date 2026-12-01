@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>職場勞基法情境速查 - 權益自我健檢</title>
+  <meta name="description" content="7大分類、14題互動問答，檢視自己的勞動權益現況，不做違法判定，提供白話說明與法條依據。">
+  <link rel="canonical" href="https://zichi625.github.io/law-tracker/tools-checkup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="職場勞基法情境速查">
+  <meta property="og:title" content="職場勞基法情境速查 - 權益自我健檢">
+  <meta property="og:description" content="7大分類、14題互動問答，檢視自己的勞動權益現況，不做違法判定，提供白話說明與法條依據。">
+  <meta property="og:url" content="https://zichi625.github.io/law-tracker/tools-checkup.html">
+  <meta property="og:image" content="https://zichi625.github.io/law-tracker/images/hero-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="職場勞基法情境速查 - 權益自我健檢">
+  <meta name="twitter:description" content="7大分類、14題互動問答，檢視自己的勞動權益現況，不做違法判定，提供白話說明與法條依據。">
+  <meta name="twitter:image" content="https://zichi625.github.io/law-tracker/images/hero-banner.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tool-checkup">
+  <main class="container">
+    <div id="site-navbar"></div>
+    <header>
+      <nav class="breadcrumb" aria-label="導覽路徑">
+        <a href="index.html">首頁</a>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <a href="tools.html">權益工具箱</a>
+      </nav>
+      <h1>權益自我健檢</h1>
+      <p class="group-description">7 大分類、14 題互動問答，檢視自己的勞動權益現況</p>
+    </header>
+
+    <div class="content-column">
+      <section class="tool-scope-note">
+        <strong>使用說明：</strong>每題請依實際情況選擇「是／否／不確定／不適用」，不需要登入，作答內容只在你的瀏覽器中處理，不會被記錄或送出。結果只是幫助你檢視哪些權益已經確認、哪些值得再確認，<strong>不代表公司一定合法或違法</strong>。
+      </section>
+
+      <form id="checkup-form">
+        <div id="checkup-questions"></div>
+        <button type="submit" class="tool-submit-btn">查看健檢結果</button>
+      </form>
+
+      <section class="tool-result-panel" id="checkup-result" hidden></section>
+
+      <section class="tool-scope-note">
+        <strong>官方諮詢及申訴資源：</strong>勞動部 1955 勞工諮詢申訴專線（24小時）、工作所在地的縣市政府勞工局；涉及性別平等案件，也可洽地方政府性別工作平等會。
+      </section>
+
+      <p class="tool-field-hint">最後法規查證日期：<span id="checkup-verified-date"></span></p>
+
+      <p class="disclaimer">本健檢題目依勞動基準法、性別平等工作法、勞工退休金條例等現行規定整理，僅供自我檢視參考，不構成正式法律意見，也不代表公司違法。實際權益認定請以勞動部最新公告及個案事實為準。發現題目有誤，歡迎透過下方「維護單位」官方網站與我們聯繫。</p>
+    </div>
+
+    <footer class="site-footer">
+      <p class="footer-links">
+        <span>維護單位：<a href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">多角人才顧問有限公司</a></span>
+        <span class="footer-sep" aria-hidden="true">｜</span>
+        <span>實用工具：<a href="https://zichilab.com/" target="_blank" rel="noopener noreferrer">好好說｜祝福語靈感平台</a></span>
+      </p>
+      <p class="disclaimer">本工具整理之勞動基準法規與函釋僅供日常速查與參考，不構成正式法律意見；實際勞資爭議請以勞動部最新公告及各縣市勞工局認定為準。發現資料有誤或過時，歡迎透過上方「維護單位」官方網站與我們聯繫，我們會儘快查證更新。</p>
+    </footer>
+  </main>
+
+  <script src="checkup-data.js"></script>
+  <script src="calculators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

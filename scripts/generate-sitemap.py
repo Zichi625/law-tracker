@@ -26,6 +26,7 @@ urls = [
     (f"{BASE_URL}/tools-annual-leave.html", TODAY),
     (f"{BASE_URL}/tools-severance.html", TODAY),
     (f"{BASE_URL}/tools-overtime.html", TODAY),
+    (f"{BASE_URL}/tools-checkup.html", TODAY),
 ]
 
 for g in data["bigGroups"]:
