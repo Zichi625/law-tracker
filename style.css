@@ -1373,33 +1373,29 @@ header h1 {
   }
 }
 
-/* ===== 2026-12 職場法律迷思區塊 ===== */
-.myths-section {
-  margin: 28px 0 24px;
-  padding-top: 20px;
-  border-top: 1px solid #e5e5e7;
-}
-
+/* ===== 2026-12 職場法律迷思區塊：收合式選單，預設只顯示一句話說法 ===== */
 .myths-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 .myth-card {
-  background: #ffffff;
-  border: 1px solid #e5e5e7;
-  border-radius: 10px;
-  padding: 16px;
+  margin-bottom: 0;
 }
 
-.myth-claim {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+.myth-toggle {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
   font-size: 15px;
   font-weight: 700;
-  margin: 0 0 10px;
+  color: #1d1d1f;
+}
+
+.myth-toggle-icon {
+  color: var(--brand-color);
+  flex-shrink: 0;
 }
 
 .myth-claim-badge {
@@ -1414,6 +1410,10 @@ header h1 {
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
+}
+
+.myth-claim-text {
+  flex: 1;
 }
 
 .myth-explanation {
@@ -1448,12 +1448,6 @@ header h1 {
 .myth-link:hover,
 .myth-link:focus-visible {
   text-decoration: underline;
-}
-
-@media (min-width: 900px) {
-  .myths-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 /* ===== 2026-12 法規卡片新增「例外情況」「常見職場情境」區塊 ===== */

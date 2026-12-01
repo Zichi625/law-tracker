@@ -314,35 +314,56 @@ function renderMyths(myths, categories) {
 
   (myths || []).forEach(myth => {
     const card = document.createElement('article');
-    card.className = 'myth-card';
+    card.className = 'item-card myth-card';
 
-    const claim = document.createElement('p');
-    claim.className = 'myth-claim';
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'toggle-btn myth-toggle';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+
     const badge = document.createElement('span');
     badge.className = 'myth-claim-badge';
     badge.textContent = '✕';
     badge.setAttribute('aria-hidden', 'true');
-    claim.appendChild(badge);
-    claim.appendChild(document.createTextNode(myth.claim));
-    card.appendChild(claim);
+    toggleBtn.appendChild(badge);
+
+    const claimText = document.createElement('span');
+    claimText.className = 'myth-claim-text';
+    claimText.textContent = myth.claim;
+    toggleBtn.appendChild(claimText);
+
+    const toggleIcon = document.createElement('span');
+    toggleIcon.className = 'toggle-icon myth-toggle-icon';
+    toggleIcon.textContent = '▸';
+    toggleIcon.setAttribute('aria-hidden', 'true');
+    toggleBtn.appendChild(toggleIcon);
+
+    toggleBtn.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    });
+    card.appendChild(toggleBtn);
+
+    const detail = document.createElement('div');
+    detail.className = 'detail';
 
     const explanation = document.createElement('p');
     explanation.className = 'myth-explanation';
     explanation.textContent = myth.explanation;
-    card.appendChild(explanation);
+    detail.appendChild(explanation);
 
     if (myth.exceptionsNote) {
       const exceptions = document.createElement('p');
       exceptions.className = 'myth-exceptions';
       exceptions.textContent = `適用條件與例外：${myth.exceptionsNote}`;
-      card.appendChild(exceptions);
+      detail.appendChild(exceptions);
     }
 
     if (myth.lawRefs) {
       const law = document.createElement('p');
       law.className = 'myth-law';
       law.textContent = `相關法條：${myth.lawRefs}`;
-      card.appendChild(law);
+      detail.appendChild(law);
     }
 
     if (myth.relatedCategoryId) {
@@ -352,10 +373,11 @@ function renderMyths(myths, categories) {
         link.className = 'myth-link';
         link.href = `category.html?cat=${encodeURIComponent(myth.relatedCategoryId)}`;
         link.textContent = myth.relatedLabel || `查看完整「${category.name}」整理 →`;
-        card.appendChild(link);
+        detail.appendChild(link);
       }
     }
 
+    card.appendChild(detail);
     container.appendChild(card);
   });
 }
