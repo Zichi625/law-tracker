@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>職場勞基法情境速查 - 特休天數試算</title>
+  <meta name="description" content="依到職日期試算目前特別休假天數、已休與剩餘天數，並試算未休特休的工資，附勞動基準法第38條法規依據。">
+  <link rel="canonical" href="https://zichi625.github.io/law-tracker/tools-annual-leave.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="職場勞基法情境速查">
+  <meta property="og:title" content="職場勞基法情境速查 - 特休天數試算">
+  <meta property="og:description" content="依到職日期試算目前特別休假天數、已休與剩餘天數，並試算未休特休的工資，附勞動基準法第38條法規依據。">
+  <meta property="og:url" content="https://zichi625.github.io/law-tracker/tools-annual-leave.html">
+  <meta property="og:image" content="https://zichi625.github.io/law-tracker/images/hero-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="職場勞基法情境速查 - 特休天數試算">
+  <meta name="twitter:description" content="依到職日期試算目前特別休假天數、已休與剩餘天數，並試算未休特休的工資，附勞動基準法第38條法規依據。">
+  <meta name="twitter:image" content="https://zichi625.github.io/law-tracker/images/hero-banner.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tool-annual-leave">
+  <main class="container">
+    <div id="site-navbar"></div>
+    <header>
+      <nav class="breadcrumb" aria-label="導覽路徑">
+        <a href="index.html">首頁</a>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <a href="tools.html">權益工具箱</a>
+      </nav>
+      <h1>特休天數試算</h1>
+      <p class="group-description">依到職日期，試算你目前的法定特休天數、已休與剩餘天數，以及未休完的工資</p>
+    </header>
+
+    <div class="content-column">
+      <section class="tool-scope-note">
+        <strong>適用條件：</strong>本工具適用一般勞工的「到職日週年制」與「曆年制」特休天數試算。曆年制跨年度換算屬本站簡化估算，正式換算請以貴公司人資或官方資料為準；離職結算一律自動改用到職日週年制計算。
+      </section>
+
+      <div class="tool-layout">
+        <section class="tool-input-panel">
+          <h2 class="section-title">試算輸入</h2>
+          <form id="annual-leave-form">
+            <label class="tool-field">
+              到職日期
+              <input type="date" id="al-hire-date" required>
+            </label>
+            <label class="tool-field">
+              試算基準日期
+              <input type="date" id="al-as-of-date">
+              <span class="tool-field-hint">預設為今天，可改成離職日或其他想確認的日期</span>
+            </label>
+            <label class="tool-field">
+              特休制度
+              <select id="al-scheme">
+                <option value="anniversary">週年制（依到職日）</option>
+                <option value="calendar">曆年制（每年1/1-12/31）</option>
+              </select>
+            </label>
+            <label class="tool-field tool-field-checkbox">
+              <input type="checkbox" id="al-is-resignation">
+              這是離職結算試算
+            </label>
+            <label class="tool-field">
+              本期已使用特休天數
+              <input type="number" id="al-used-days" min="0" step="0.5" value="0">
+            </label>
+            <label class="tool-field">
+              公司額外提供天數（選填）
+              <input type="number" id="al-extra-days" min="0" step="0.5">
+            </label>
+            <label class="tool-field">
+              遞延未休天數（選填）
+              <input type="number" id="al-carried-days" min="0" step="0.5">
+            </label>
+            <label class="tool-field">
+              每日正常工時工資（選填）
+              <input type="number" id="al-daily-wage" min="0" step="1">
+              <span class="tool-field-hint">填寫後會試算剩餘天數可折算的工資</span>
+            </label>
+            <button type="submit" class="tool-submit-btn">開始試算</button>
+          </form>
+        </section>
+
+        <section class="tool-result-panel" id="al-result" hidden></section>
+      </div>
+
+      <section class="tool-scope-note">
+        <strong>我還可以了解哪些權益：</strong>
+        <a class="myth-link" href="category.html?cat=annual-leave">查看完整「特別休假」規定整理 →</a>
+        <a class="myth-link" href="myths.html">查看「特休沒休完一定會歸零？」等職場法律迷思 →</a>
+      </section>
+
+      <section class="tool-scope-note">
+        <strong>官方試算系統：</strong>
+        <a class="myth-link" href="https://calcr2.mol.gov.tw/RestDays" target="_blank" rel="noopener noreferrer">勞動部特別休假日數試算系統 →</a>
+      </section>
+
+      <p class="tool-field-hint">最後法規查證日期：<span id="al-verified-date"></span></p>
+
+      <p class="disclaimer">本試算結果依勞動基準法第38條、施行細則第24條及第24條之1試算，僅供參考，不構成正式法律意見；實際特休天數與結算金額請以貴公司人資紀錄及勞動部最新公告為準。發現試算邏輯有誤，歡迎透過下方「維護單位」官方網站與我們聯繫。</p>
+    </div>
+
+    <footer class="site-footer">
+      <p class="footer-links">
+        <span>維護單位：<a href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">多角人才顧問有限公司</a></span>
+        <span class="footer-sep" aria-hidden="true">｜</span>
+        <span>實用工具：<a href="https://zichilab.com/" target="_blank" rel="noopener noreferrer">好好說｜祝福語靈感平台</a></span>
+      </p>
+      <p class="disclaimer">本工具整理之勞動基準法規與函釋僅供日常速查與參考，不構成正式法律意見；實際勞資爭議請以勞動部最新公告及各縣市勞工局認定為準。發現資料有誤或過時，歡迎透過上方「維護單位」官方網站與我們聯繫，我們會儘快查證更新。</p>
+    </footer>
+  </main>
+
+  <script src="calculators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

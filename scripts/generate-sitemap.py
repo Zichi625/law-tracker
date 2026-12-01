@@ -19,7 +19,12 @@ guide_data_js = (ROOT / "guide-data.js").read_text(encoding="utf-8")
 # 只取 guides[] 最外層物件的 id（縮排 6 格），略過底下 questions/options 的巢狀 id
 GUIDE_IDS = re.findall(r"^ {6}id: '([a-z0-9-]+)'", guide_data_js, re.MULTILINE)
 
-urls = [(f"{BASE_URL}/", TODAY), (f"{BASE_URL}/myths.html", TODAY)]
+urls = [
+    (f"{BASE_URL}/", TODAY),
+    (f"{BASE_URL}/myths.html", TODAY),
+    (f"{BASE_URL}/tools.html", TODAY),
+    (f"{BASE_URL}/tools-annual-leave.html", TODAY),
+]
 
 for g in data["bigGroups"]:
     urls.append((f"{BASE_URL}/group.html?id={g['id']}", TODAY))

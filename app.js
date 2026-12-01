@@ -22,6 +22,7 @@ const NAV_ITEMS = [
   { label: '首頁', href: 'index.html', matchesPage: page => page === 'overview' },
   { label: '職場情境查詢', href: 'index.html#scenario-query', matchesPage: page => ['category', 'scenario', 'guide', 'group'].includes(page) },
   { label: '職場法律迷思', href: 'myths.html', matchesPage: page => page === 'myths' },
+  { label: '權益工具箱', href: 'tools.html', matchesPage: page => page === 'tools' || (page || '').startsWith('tool-') },
   { label: '最新法規更新', href: 'index.html#latest-updates', matchesPage: () => false },
   { label: '關於本站', href: 'index.html#about', matchesPage: () => false }
 ];
@@ -320,6 +321,222 @@ function createGroupIcon(bigGroupId) {
     wrapper.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${visuals.icon}</svg>`;
   }
   return wrapper;
+}
+
+const TOOLBOX_TOOLS = [
+  {
+    id: 'overtime',
+    name: '加班費試算',
+    desc: '一般全時月薪制：平日、休息日、國定假日加班費試算',
+    href: 'tools-overtime.html',
+    available: false,
+    color: '#8f6a4d',
+    soft: '#ede7e3',
+    icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+  },
+  {
+    id: 'annual-leave',
+    name: '特休天數試算',
+    desc: '依到職日試算目前特休天數、已休剩餘天數與未休工資',
+    href: 'tools-annual-leave.html',
+    available: true,
+    color: '#5e7350',
+    soft: '#e5e9e3',
+    icon: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'
+  },
+  {
+    id: 'severance',
+    name: '資遣費試算',
+    desc: '勞退新制資遣費試算，附平均工資白話說明',
+    href: 'tools-severance.html',
+    available: false,
+    color: '#5e7493',
+    soft: '#e5e9ee',
+    icon: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/>'
+  },
+  {
+    id: 'checkup',
+    name: '權益自我健檢',
+    desc: '7 大分類互動問答，檢視自己的勞動權益現況',
+    href: 'tools-checkup.html',
+    available: false,
+    color: '#7d6a89',
+    soft: '#eae7ec',
+    icon: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'
+  }
+];
+
+function renderToolCards(containerEl) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+
+  TOOLBOX_TOOLS.forEach(tool => {
+    const el = document.createElement(tool.available ? 'a' : 'div');
+    el.className = `nav-card tool-card${tool.available ? '' : ' tool-card--disabled'}`;
+    if (tool.available) {
+      el.href = tool.href;
+    } else {
+      el.setAttribute('aria-disabled', 'true');
+    }
+    el.style.setProperty('--group-color', tool.color);
+    el.style.setProperty('--group-color-soft', tool.soft);
+
+    const icon = document.createElement('span');
+    icon.className = 'group-icon';
+    icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tool.icon}</svg>`;
+    el.appendChild(icon);
+
+    const text = document.createElement('span');
+    text.className = 'nav-card-text';
+    const title = document.createElement('span');
+    title.className = 'nav-card-title';
+    title.textContent = tool.name;
+    text.appendChild(title);
+    const desc = document.createElement('span');
+    desc.className = 'nav-card-desc';
+    desc.textContent = tool.desc;
+    text.appendChild(desc);
+    el.appendChild(text);
+
+    if (tool.available) {
+      el.appendChild(createCardArrow());
+    } else {
+      const badge = document.createElement('span');
+      badge.className = 'tool-card-badge';
+      badge.textContent = '即將推出';
+      el.appendChild(badge);
+    }
+
+    containerEl.appendChild(el);
+  });
+}
+
+function renderToolsPage() {
+  updatePageMeta(
+    '我的權益工具箱｜職場勞基法情境速查',
+    '加班費、特休天數、資遣費試算，以及勞工權益自我健檢，依現行勞動法規與官方試算系統公式計算。'
+  );
+  renderToolCards(document.getElementById('toolbox-cards'));
+}
+
+function formatDateYMD(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function renderAnnualLeaveToolPage() {
+  updatePageMeta(
+    '特休天數試算｜職場勞基法情境速查',
+    '依到職日期試算目前特別休假天數、已休與剩餘天數，並試算未休特休的工資，附勞動基準法第38條法規依據。'
+  );
+
+  const verifiedDateEl = document.getElementById('al-verified-date');
+  if (verifiedDateEl) verifiedDateEl.textContent = CALCULATORS_LAST_VERIFIED;
+
+  const form = document.getElementById('annual-leave-form');
+  const resultPanel = document.getElementById('al-result');
+  if (!form || !resultPanel) return;
+
+  const asOfInput = document.getElementById('al-as-of-date');
+  if (asOfInput && !asOfInput.value) {
+    asOfInput.value = formatDateYMD(new Date());
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const hireDateValue = document.getElementById('al-hire-date').value;
+    if (!hireDateValue) return;
+
+    let result;
+    try {
+      result = calculateAnnualLeave({
+        hireDate: hireDateValue,
+        asOfDate: asOfInput.value || undefined,
+        scheme: document.getElementById('al-scheme').value,
+        isResignation: document.getElementById('al-is-resignation').checked,
+        usedDays: document.getElementById('al-used-days').value,
+        extraDays: document.getElementById('al-extra-days').value,
+        carriedOverDays: document.getElementById('al-carried-days').value,
+        dailyWage: document.getElementById('al-daily-wage').value
+      });
+    } catch (err) {
+      resultPanel.hidden = false;
+      resultPanel.innerHTML = `<p class="tool-error">${err.message}</p>`;
+      return;
+    }
+
+    renderAnnualLeaveResult(resultPanel, result);
+  });
+}
+
+function renderAnnualLeaveResult(container, r) {
+  container.hidden = false;
+  container.innerHTML = '';
+
+  const summary = document.createElement('div');
+  summary.className = 'tool-result-summary';
+  const figure = document.createElement('p');
+  figure.className = 'tool-result-figure';
+  figure.innerHTML = `${r.remaining} 天<span>目前剩餘特休</span>`;
+  summary.appendChild(figure);
+  const sub = document.createElement('p');
+  sub.className = 'tool-result-sub';
+  sub.textContent = `年資 ${r.seniorityYears} 年 ${r.seniorityRemainMonths} 個月，法定特休 ${r.statutoryDays} 天`;
+  summary.appendChild(sub);
+  container.appendChild(summary);
+
+  const detail = document.createElement('div');
+  detail.className = 'tool-result-detail';
+  [
+    ['法定特休天數', `${r.statutoryDays} 天`],
+    ['公司額外提供', `${r.extraDays} 天`],
+    ['遞延未休天數', `${r.carriedOverDays} 天`],
+    ['已使用天數', `${r.usedDays} 天`],
+    ['總可用天數', `${r.totalAvailable} 天`],
+    ['剩餘天數', `${r.remaining} 天`]
+  ].forEach(([label, value]) => {
+    const row = document.createElement('p');
+    row.className = 'tool-result-row';
+    row.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+    detail.appendChild(row);
+  });
+  container.appendChild(detail);
+
+  if (r.nextMilestone) {
+    const milestone = document.createElement('p');
+    milestone.className = 'tool-result-note';
+    milestone.textContent = `下次特休天數增加：${formatDateYMD(r.nextMilestone.date)} 起為 ${r.nextMilestone.days} 天`;
+    container.appendChild(milestone);
+  }
+
+  if (r.unpaidLeaveWage !== null) {
+    const wage = document.createElement('p');
+    wage.className = 'tool-result-note';
+    wage.textContent = `剩餘天數未休工資試算：約 ${r.unpaidLeaveWage.toLocaleString('zh-TW')} 元`;
+    container.appendChild(wage);
+  }
+
+  if (r.calendarNote) {
+    const note = document.createElement('p');
+    note.className = 'tool-caveat';
+    note.textContent = r.calendarNote;
+    container.appendChild(note);
+  }
+
+  const resignNote = document.createElement('p');
+  resignNote.className = 'tool-caveat';
+  resignNote.textContent = r.resignationNote;
+  container.appendChild(resignNote);
+
+  const source = document.createElement('a');
+  source.className = 'myth-link';
+  source.href = r.sourceUrl;
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.textContent = '查看全國法規資料庫原文（勞動基準法第38條）→';
+  container.appendChild(source);
 }
 
 function createCardArrow() {
@@ -1682,6 +1899,7 @@ function itemMatchesFilters(item, category, state) {
 function renderOverviewPage(data) {
   renderIdentityBar(document.getElementById('identity-bar'));
   renderHotGuides((window.LAW_GUIDE_DATA || { guides: [] }).guides, data.categories);
+  renderToolCards(document.getElementById('toolbox-cards'));
   renderScenarioNav(data.scenarios);
   renderBigGroupCards(data.bigGroups, document.getElementById('big-groups'));
 
@@ -1840,6 +2058,10 @@ async function init() {
     renderGroupPage(data);
   } else if (page === 'myths') {
     renderMythsPage(data);
+  } else if (page === 'tools') {
+    renderToolsPage();
+  } else if (page === 'tool-annual-leave') {
+    renderAnnualLeaveToolPage();
   }
 
   if (location.hash) {
