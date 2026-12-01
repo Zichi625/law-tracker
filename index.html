@@ -255,6 +255,7 @@
 </head>
 <body data-page="overview">
   <main class="container">
+    <div id="site-navbar"></div>
     <header>
       <div class="hero-banner">
         <img src="images/hero-banner.jpg" alt="多角人才勞動法規指南：從你的工作情境出發，了解規定與下一步" class="hero-banner-img">
@@ -268,7 +269,7 @@
 
     <div id="identity-bar"></div>
 
-    <section class="section search-section">
+    <section id="scenario-query" class="section search-section">
       <input id="scenario-search-input" class="search-input" type="search" placeholder="描述你遇到的問題，例如「公司要求我加班」">
       <div id="scenario-search-results" class="scenario-search-results" hidden></div>
     </section>
@@ -299,7 +300,7 @@
     </section>
 
     <div class="content-column">
-      <section class="section latest-section">
+      <section id="latest-updates" class="section latest-section">
         <h2 class="section-title">最新法規更新</h2>
         <label class="visually-hidden" for="search-input">搜尋法規卡片</label>
         <input id="search-input" class="search-input search-input--keyword" type="search" placeholder="輸入關鍵字快速查詢，例如：資遣費、預告工資、試用期、加班費...">
@@ -311,7 +312,7 @@
       </section>
     </div>
 
-    <footer class="site-footer">
+    <footer id="about" class="site-footer">
       <p class="footer-links">
         <span>維護單位：<a href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">多角人才顧問有限公司</a></span>
         <span class="footer-sep" aria-hidden="true">｜</span>

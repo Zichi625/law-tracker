@@ -18,6 +18,70 @@ function updatePageMeta(title, description) {
   }
 }
 
+const NAV_ITEMS = [
+  { label: '首頁', href: 'index.html', matchesPage: page => page === 'overview' },
+  { label: '職場情境查詢', href: 'index.html#scenario-query', matchesPage: page => ['category', 'scenario', 'guide', 'group'].includes(page) },
+  { label: '職場法律迷思', href: 'myths.html', matchesPage: page => page === 'myths' },
+  { label: '最新法規更新', href: 'index.html#latest-updates', matchesPage: () => false },
+  { label: '關於本站', href: 'index.html#about', matchesPage: () => false }
+];
+
+function renderNavbar(containerEl) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+  containerEl.className = 'site-navbar';
+
+  const currentPage = document.body.dataset.page;
+
+  const inner = document.createElement('div');
+  inner.className = 'site-navbar-inner';
+
+  const brand = document.createElement('a');
+  brand.className = 'site-navbar-brand';
+  brand.href = 'index.html';
+  brand.textContent = '職場勞基法情境速查';
+  inner.appendChild(brand);
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'site-navbar-toggle';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'site-navbar-menu');
+  toggle.setAttribute('aria-label', '開啟選單');
+  toggle.textContent = '☰';
+  inner.appendChild(toggle);
+
+  const menu = document.createElement('ul');
+  menu.id = 'site-navbar-menu';
+  menu.className = 'site-navbar-menu';
+
+  NAV_ITEMS.forEach(item => {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = item.href;
+    link.textContent = item.label;
+    if (item.matchesPage(currentPage)) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+    li.appendChild(link);
+    menu.appendChild(li);
+  });
+
+  inner.appendChild(menu);
+
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  containerEl.appendChild(inner);
+}
+
 const IDENTITY_STORAGE_KEY = 'lt_identity';
 const IDENTITY_OPTIONS = [
   { id: 'employer', label: '我是雇主／HR' },
@@ -1794,6 +1858,7 @@ function renderCategoryPage(data) {
 
 async function init() {
   const page = document.body.dataset.page;
+  renderNavbar(document.getElementById('site-navbar'));
   const data = await loadLawData();
   if (page === 'overview') {
     renderOverviewPage(data);
@@ -1807,6 +1872,11 @@ async function init() {
     renderGroupPage(data);
   } else if (page === 'myths') {
     renderMythsPage(data);
+  }
+
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 }
 
