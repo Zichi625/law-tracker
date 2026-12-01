@@ -1,3 +1,23 @@
+function updatePageMeta(title, description) {
+  if (title) document.title = title;
+  if (!description) return;
+  const trimmed = description.length > 140 ? `${description.slice(0, 139)}…` : description;
+  [
+    'meta[name="description"]',
+    'meta[property="og:description"]',
+    'meta[name="twitter:description"]'
+  ].forEach(selector => {
+    const el = document.querySelector(selector);
+    if (el) el.content = trimmed;
+  });
+  if (title) {
+    ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach(selector => {
+      const el = document.querySelector(selector);
+      if (el) el.content = title;
+    });
+  }
+}
+
 const IDENTITY_STORAGE_KEY = 'lt_identity';
 const IDENTITY_OPTIONS = [
   { id: 'employer', label: '我是雇主／HR' },
@@ -171,6 +191,10 @@ function renderScenarioPage(data) {
   }
 
   document.getElementById('scenario-title').textContent = scenario.question;
+  updatePageMeta(
+    `${scenario.question}｜職場勞基法情境速查`,
+    (scenario.qa && scenario.qa[0] && scenario.qa[0].a) || scenario.question
+  );
 
   const container = document.getElementById('scenario-body');
   container.innerHTML = '';
@@ -583,8 +607,8 @@ function renderGuidePage(data) {
     return;
   }
 
-  document.title = `職場勞基法情境速查 - ${guide.title}`;
   document.getElementById('guide-title').textContent = guide.title;
+  updatePageMeta(`${guide.title}｜職場勞基法情境速查`, guide.cardHint || guide.intro);
 
   renderGuideFlow(guide, {}, 0);
 }
@@ -976,9 +1000,9 @@ function renderGroupPage(data) {
     return;
   }
 
-  document.title = `職場勞基法情境速查 - ${bigGroup.name}`;
   document.getElementById('group-title').textContent = bigGroup.name;
   document.getElementById('group-description').textContent = bigGroup.description;
+  updatePageMeta(`${bigGroup.name}｜職場勞基法情境速查`, bigGroup.description);
 
   const iconSlot = document.getElementById('group-icon-slot');
   iconSlot.innerHTML = '';
@@ -1195,7 +1219,26 @@ const SEARCH_SYNONYMS = [
   ['失業補助', '失業給付'],
   ['育嬰假', '育嬰留職停薪'],
   ['留職停薪', '育嬰留職停薪'],
-  ['外勞', '移工']
+  ['外勞', '移工'],
+  ['亂扣錢', '工資'],
+  ['扣我薪水', '工資'],
+  ['亂扣薪水', '工資'],
+  ['下班傳訊息', '加班'],
+  ['下班回訊息', '加班'],
+  ['下班回line', '加班'],
+  ['不給請假', '請假'],
+  ['不准請假', '請假'],
+  ['特休沒休完', '特別休假'],
+  ['特休會不會不見', '特別休假'],
+  ['不給加班費', '加班費'],
+  ['試用期開除', '試用期'],
+  ['試用期資遣', '試用期'],
+  ['競業條款', '競業禁止'],
+  ['離職要找工作', '謀職假'],
+  ['被騷擾', '性騷擾'],
+  ['被性騷擾', '性騷擾'],
+  ['約聘', '定期契約'],
+  ['兼職', '部分工時']
 ];
 
 // 每個口語用字最後統一成的「標準詞」，用來做關鍵字強配對（見 findClosestMatches）
@@ -1484,6 +1527,10 @@ function renderCategoryPage(data) {
 
   renderCategoryBreadcrumb(document.getElementById('breadcrumb'), getBigGroupById(data.bigGroups, category.bigGroupId));
   document.getElementById('category-title').textContent = category.name;
+  updatePageMeta(
+    `${category.name}｜職場勞基法情境速查`,
+    category.shortDesc ? `${category.name}：${category.shortDesc}。整理台灣勞基法與最新修法，一查就懂。` : category.name
+  );
 
   const allItemsById = new Map(data.items.map(it => [it.id, it]));
   const items = sortItemsByDateDesc(data.items.filter(item => item.categoryId === categoryId));

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zichi625.github.io/law-tracker/sitemap.xml
