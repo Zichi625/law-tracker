@@ -224,6 +224,134 @@ function calculateSeverancePay(input) {
   };
 }
 
+// ===== 加班費（勞動基準法第24、32、36、39、40條，僅支援一般全時月薪制） =====
+// 時薪制、部分工時、責任制（84-1）、彈性工時不適用，本工具不支援。
+
+const OVERTIME_SOURCE_URL = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=24';
+const MANDATORY_REST_DAY_SOURCE_URL = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=40';
+
+// 月薪÷240小時 = 平日每小時工資額。這不是法條逐字規定，是勞動部函釋／官方加班費
+// 試算系統（https://calcr2.mol.gov.tw/Monthly）採用的推算方式，介面上要清楚註明來源。
+const MONTHLY_HOURLY_RATE_DIVISOR = 240;
+
+// 每月加班時數法定上限（勞基法第32條）：預設46小時，經工會或勞資會議同意可達54小時，
+// 但每3個月合計不得超過138小時。本工具只在結果頁提醒，不會因此擋下試算。
+const MONTHLY_OVERTIME_CAP_HOURS = 46;
+
+function round0(value) {
+  return Math.round(value);
+}
+
+// 平日延長工時：前2小時×4/3、第3-4小時×5/3；超過4小時僅限天災事變等特殊情形（第32條第4項），加倍發給。
+function calculateWeekdayOvertimeTiers(hourlyWage, hours) {
+  const tier1Hours = Math.min(hours, 2);
+  const tier2Hours = Math.max(0, Math.min(hours, 4) - 2);
+  const disasterHours = Math.max(0, hours - 4);
+  const pay = tier1Hours * hourlyWage * (4 / 3)
+    + tier2Hours * hourlyWage * (5 / 3)
+    + disasterHours * hourlyWage * 2;
+  return { tier1Hours, tier2Hours, disasterHours, pay: round0(pay) };
+}
+
+// 休息日出勤：條文本身只分「前2小時」「超過2小時」兩段，官方對月薪制勞工的三級距換算
+// （1-2hr×4/3、3-8hr×5/3、9-12hr×8/3）是衍生範例，非條文逐字規定，介面上要說明這點。
+// 超過12小時部分，同樣僅限天災事變等特殊情形，加倍發給。
+function calculateRestDayOvertimeTiers(hourlyWage, hours) {
+  const tier1Hours = Math.min(hours, 2);
+  const tier2Hours = Math.max(0, Math.min(hours, 8) - 2);
+  const tier3Hours = Math.max(0, Math.min(hours, 12) - 8);
+  const disasterHours = Math.max(0, hours - 12);
+  const pay = tier1Hours * hourlyWage * (4 / 3)
+    + tier2Hours * hourlyWage * (5 / 3)
+    + tier3Hours * hourlyWage * (8 / 3)
+    + disasterHours * hourlyWage * 2;
+  return { tier1Hours, tier2Hours, tier3Hours, disasterHours, pay: round0(pay) };
+}
+
+// 國定假日／特別休假日出勤：前8小時加發一日工資（雙倍），超過8小時部分比照平日延長工時
+// 規定分段計算（勞動部106年3月24日勞動條2字第1060130619號函）。
+function calculateHolidayWorkedOvertimeTiers(hourlyWage, hours) {
+  const dailyWage = hourlyWage * 8; // 等於月薪 ÷ 30，加發一日工資的基礎
+  const within8Hours = Math.min(hours, 8);
+  const over8Hours = Math.max(0, hours - 8);
+  const over8Tier1Hours = Math.min(over8Hours, 2);
+  const over8Tier2Hours = Math.max(0, Math.min(over8Hours, 4) - 2);
+  const over8DisasterHours = Math.max(0, over8Hours - 4);
+  const over8Pay = over8Tier1Hours * hourlyWage * (4 / 3)
+    + over8Tier2Hours * hourlyWage * (5 / 3)
+    + over8DisasterHours * hourlyWage * 2;
+  const pay = dailyWage + over8Pay;
+  return {
+    within8Hours,
+    dailyWage: round0(dailyWage),
+    over8Tier1Hours,
+    over8Tier2Hours,
+    over8DisasterHours,
+    pay: round0(pay)
+  };
+}
+
+/**
+ * 計算一般全時月薪制勞工的加班費。
+ * @param {Object} input
+ * @param {number} input.monthlySalary 正常工時月薪（用於推算平日每小時工資額）
+ * @param {'weekday'|'restday'|'holiday'|'mandatory-rest'} input.dayType 出勤日期類型
+ * @param {number} input.hours 當次出勤時數（可為小數，例如2.5小時）
+ * @param {number} [input.actualPaid] 公司實際已給付的加班費，用於與試算結果比較
+ */
+function calculateOvertimePay(input) {
+  const monthlySalary = Number(input.monthlySalary);
+  if (!monthlySalary || monthlySalary <= 0) {
+    throw new Error('請輸入正常工時月薪');
+  }
+  const hours = Number(input.hours);
+  if (Number.isNaN(hours) || hours <= 0) {
+    throw new Error('請輸入大於0的工作時數');
+  }
+
+  const dayType = input.dayType;
+
+  if (dayType === 'mandatory-rest') {
+    return {
+      supported: false,
+      reasonCode: 'mandatory-rest-day',
+      note: '例假日原則上不能安排出勤，只有發生天災、事變或突發事件，且雇主認有繼續工作之必要時才能例外（勞動基準法第40條），此時工資應加倍發給，並於事後補假，雇主應於24小時內報當地主管機關核備。本工具不試算金額，請依個案事實確認是否符合例外要件。',
+      sourceUrl: MANDATORY_REST_DAY_SOURCE_URL,
+      lastVerifiedAt: CALCULATORS_LAST_VERIFIED
+    };
+  }
+
+  const hourlyWage = monthlySalary / MONTHLY_HOURLY_RATE_DIVISOR;
+  let tiers;
+  if (dayType === 'weekday') {
+    tiers = calculateWeekdayOvertimeTiers(hourlyWage, hours);
+  } else if (dayType === 'restday') {
+    tiers = calculateRestDayOvertimeTiers(hourlyWage, hours);
+  } else if (dayType === 'holiday') {
+    tiers = calculateHolidayWorkedOvertimeTiers(hourlyWage, hours);
+  } else {
+    throw new Error('請選擇出勤日期類型');
+  }
+
+  const actualPaid = input.actualPaid !== undefined && input.actualPaid !== '' && input.actualPaid !== null
+    ? Number(input.actualPaid)
+    : null;
+  const diff = actualPaid !== null ? tiers.pay - actualPaid : null;
+
+  return {
+    supported: true,
+    dayType,
+    hours,
+    hourlyWage: Math.round(hourlyWage * 100) / 100,
+    ...tiers,
+    actualPaid,
+    diff,
+    monthlyOvertimeCapHours: MONTHLY_OVERTIME_CAP_HOURS,
+    sourceUrl: OVERTIME_SOURCE_URL,
+    lastVerifiedAt: CALCULATORS_LAST_VERIFIED
+  };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     addMonths,
@@ -231,6 +359,7 @@ if (typeof module !== 'undefined' && module.exports) {
     getStatutoryAnnualLeaveDays,
     nextAnnualLeaveMilestone,
     calculateAnnualLeave,
-    calculateSeverancePay
+    calculateSeverancePay,
+    calculateOvertimePay
   };
 }

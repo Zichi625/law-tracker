@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>職場勞基法情境速查 - 加班費試算</title>
+  <meta name="description" content="一般全時月薪制：平日延長工時、休息日出勤、國定假日及特休日出勤的加班費試算，附計算明細與法規依據。">
+  <link rel="canonical" href="https://zichi625.github.io/law-tracker/tools-overtime.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="職場勞基法情境速查">
+  <meta property="og:title" content="職場勞基法情境速查 - 加班費試算">
+  <meta property="og:description" content="一般全時月薪制：平日延長工時、休息日出勤、國定假日及特休日出勤的加班費試算，附計算明細與法規依據。">
+  <meta property="og:url" content="https://zichi625.github.io/law-tracker/tools-overtime.html">
+  <meta property="og:image" content="https://zichi625.github.io/law-tracker/images/hero-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="職場勞基法情境速查 - 加班費試算">
+  <meta name="twitter:description" content="一般全時月薪制：平日延長工時、休息日出勤、國定假日及特休日出勤的加班費試算，附計算明細與法規依據。">
+  <meta name="twitter:image" content="https://zichi625.github.io/law-tracker/images/hero-banner.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tool-overtime">
+  <main class="container">
+    <div id="site-navbar"></div>
+    <header>
+      <nav class="breadcrumb" aria-label="導覽路徑">
+        <a href="index.html">首頁</a>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <a href="tools.html">權益工具箱</a>
+      </nav>
+      <h1>加班費試算</h1>
+      <p class="group-description">一般全時月薪制：平日、休息日、國定假日及特休日出勤的加班費試算</p>
+    </header>
+
+    <div class="content-column">
+      <section class="tool-scope-note">
+        <strong>適用條件：</strong>本工具只支援「一般全時月薪制」勞工，不適用時薪制、部分工時、責任制（勞基法第84條之1經核定職務）或彈性工時。平日每小時工資額採「月薪 ÷ 240小時」計算，這不是法條逐字規定，是勞動部函釋與官方試算系統採用的推算方式。<strong>例假日出勤不計算金額</strong>，請選擇該選項查看說明。
+      </section>
+
+      <div class="tool-layout">
+        <section class="tool-input-panel">
+          <h2 class="section-title">試算輸入</h2>
+          <form id="overtime-form">
+            <label class="tool-field">
+              正常工時月薪
+              <input type="number" id="ot-monthly-salary" min="0" step="1" required>
+            </label>
+            <label class="tool-field">
+              出勤日期類型
+              <select id="ot-day-type">
+                <option value="weekday">平日延長工時（加班）</option>
+                <option value="restday">休息日出勤</option>
+                <option value="holiday">國定假日／特別休假日出勤</option>
+                <option value="mandatory-rest">例假日出勤</option>
+              </select>
+            </label>
+            <label class="tool-field">
+              工作時數
+              <input type="number" id="ot-hours" min="0" step="1" value="0">
+              <span class="tool-field-hint">小時</span>
+            </label>
+            <label class="tool-field">
+              工作分鐘
+              <input type="number" id="ot-minutes" min="0" max="59" step="1" value="0">
+              <span class="tool-field-hint">分鐘（0-59）</span>
+            </label>
+            <label class="tool-field">
+              公司實際已給付的加班費（選填）
+              <input type="number" id="ot-actual-paid" min="0" step="1">
+              <span class="tool-field-hint">填寫後會比較試算金額與實際領取金額的差異</span>
+            </label>
+            <button type="submit" class="tool-submit-btn">開始試算</button>
+          </form>
+        </section>
+
+        <section class="tool-result-panel" id="ot-result" hidden></section>
+      </div>
+
+      <section class="tool-scope-note">
+        <strong>我還可以了解哪些權益：</strong>
+        <a class="myth-link" href="category.html?cat=overtime-pay">查看完整「加班費規定」整理 →</a>
+        <a class="myth-link" href="myths.html">查看「月薪制員工沒有加班費？」等職場法律迷思 →</a>
+      </section>
+
+      <section class="tool-scope-note">
+        <strong>官方試算系統：</strong>
+        <a class="myth-link" href="https://calcr2.mol.gov.tw/Monthly" target="_blank" rel="noopener noreferrer">勞動部月薪制加班費試算系統 →</a>
+      </section>
+
+      <p class="tool-field-hint">最後法規查證日期：<span id="ot-verified-date"></span></p>
+
+      <p class="disclaimer">本試算結果依勞動基準法第24、32、36、39、40條及勞動部相關函釋試算，僅供參考，不構成正式法律意見；不得僅憑金額差異直接判定雇主違法。實際加班費計算請以勞動部最新公告及個案事實為準。發現試算邏輯有誤，歡迎透過下方「維護單位」官方網站與我們聯繫。</p>
+    </div>
+
+    <footer class="site-footer">
+      <p class="footer-links">
+        <span>維護單位：<a href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">多角人才顧問有限公司</a></span>
+        <span class="footer-sep" aria-hidden="true">｜</span>
+        <span>實用工具：<a href="https://zichilab.com/" target="_blank" rel="noopener noreferrer">好好說｜祝福語靈感平台</a></span>
+      </p>
+      <p class="disclaimer">本工具整理之勞動基準法規與函釋僅供日常速查與參考，不構成正式法律意見；實際勞資爭議請以勞動部最新公告及各縣市勞工局認定為準。發現資料有誤或過時，歡迎透過上方「維護單位」官方網站與我們聯繫，我們會儘快查證更新。</p>
+    </footer>
+  </main>
+
+  <script src="calculators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

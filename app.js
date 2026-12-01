@@ -329,7 +329,7 @@ const TOOLBOX_TOOLS = [
     name: '加班費試算',
     desc: '一般全時月薪制：平日、休息日、國定假日加班費試算',
     href: 'tools-overtime.html',
-    available: false,
+    available: true,
     color: '#8f6a4d',
     soft: '#ede7e3',
     icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
@@ -642,6 +642,144 @@ function renderSeveranceResult(container, r) {
   source.target = '_blank';
   source.rel = 'noopener noreferrer';
   source.textContent = '查看全國法規資料庫原文（勞工退休金條例第12條）→';
+  container.appendChild(source);
+}
+
+const OVERTIME_DAY_TYPE_LABELS = {
+  weekday: '平日延長工時',
+  restday: '休息日出勤',
+  holiday: '國定假日／特別休假日出勤'
+};
+
+function renderOvertimeToolPage() {
+  updatePageMeta(
+    '加班費試算｜職場勞基法情境速查',
+    '一般全時月薪制：平日延長工時、休息日出勤、國定假日及特休日出勤的加班費試算，附計算明細與勞動基準法第24條法規依據。'
+  );
+
+  const verifiedDateEl = document.getElementById('ot-verified-date');
+  if (verifiedDateEl) verifiedDateEl.textContent = CALCULATORS_LAST_VERIFIED;
+
+  const form = document.getElementById('overtime-form');
+  const resultPanel = document.getElementById('ot-result');
+  if (!form || !resultPanel) return;
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const hoursValue = Number(document.getElementById('ot-hours').value) || 0;
+    const minutesValue = Number(document.getElementById('ot-minutes').value) || 0;
+    const totalHours = hoursValue + minutesValue / 60;
+
+    let result;
+    try {
+      result = calculateOvertimePay({
+        monthlySalary: document.getElementById('ot-monthly-salary').value,
+        dayType: document.getElementById('ot-day-type').value,
+        hours: totalHours,
+        actualPaid: document.getElementById('ot-actual-paid').value
+      });
+    } catch (err) {
+      resultPanel.hidden = false;
+      resultPanel.innerHTML = `<p class="tool-error">${err.message}</p>`;
+      return;
+    }
+
+    renderOvertimeResult(resultPanel, result);
+  });
+}
+
+function renderOvertimeResult(container, r) {
+  container.hidden = false;
+  container.innerHTML = '';
+
+  if (!r.supported) {
+    const note = document.createElement('p');
+    note.className = 'tool-caveat';
+    note.textContent = r.note;
+    container.appendChild(note);
+
+    const source = document.createElement('a');
+    source.className = 'myth-link';
+    source.href = r.sourceUrl;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = '查看全國法規資料庫原文（勞動基準法第40條）→';
+    container.appendChild(source);
+    return;
+  }
+
+  const summary = document.createElement('div');
+  summary.className = 'tool-result-summary';
+  const figure = document.createElement('p');
+  figure.className = 'tool-result-figure';
+  figure.innerHTML = `${r.pay.toLocaleString('zh-TW')} 元<span>預估應額外給付的加班費</span>`;
+  summary.appendChild(figure);
+  const sub = document.createElement('p');
+  sub.className = 'tool-result-sub';
+  sub.textContent = `${OVERTIME_DAY_TYPE_LABELS[r.dayType]}，共 ${r.hours} 小時，平日每小時工資額約 ${r.hourlyWage} 元`;
+  summary.appendChild(sub);
+  container.appendChild(summary);
+
+  const detail = document.createElement('div');
+  detail.className = 'tool-result-detail';
+  const rows = [];
+
+  if (r.dayType === 'weekday') {
+    if (r.tier1Hours > 0) rows.push(['前2小時（×4/3）', `${r.tier1Hours} 小時`]);
+    if (r.tier2Hours > 0) rows.push(['第3-4小時（×5/3）', `${r.tier2Hours} 小時`]);
+    if (r.disasterHours > 0) rows.push(['超過4小時部分（×2，限天災事變等特殊情形）', `${r.disasterHours} 小時`]);
+  } else if (r.dayType === 'restday') {
+    if (r.tier1Hours > 0) rows.push(['第1-2小時（×4/3）', `${r.tier1Hours} 小時`]);
+    if (r.tier2Hours > 0) rows.push(['第3-8小時（×5/3）', `${r.tier2Hours} 小時`]);
+    if (r.tier3Hours > 0) rows.push(['第9-12小時（×8/3）', `${r.tier3Hours} 小時`]);
+    if (r.disasterHours > 0) rows.push(['超過12小時部分（×2，限天災事變等特殊情形）', `${r.disasterHours} 小時`]);
+  } else if (r.dayType === 'holiday') {
+    rows.push(['前8小時加發一日工資', `${r.within8Hours} 小時，${r.dailyWage.toLocaleString('zh-TW')} 元`]);
+    if (r.over8Tier1Hours > 0) rows.push(['超過8小時後的前2小時（×4/3）', `${r.over8Tier1Hours} 小時`]);
+    if (r.over8Tier2Hours > 0) rows.push(['超過8小時後的第3-4小時（×5/3）', `${r.over8Tier2Hours} 小時`]);
+    if (r.over8DisasterHours > 0) rows.push(['超過8小時後再超過4小時部分（×2，限特殊情形）', `${r.over8DisasterHours} 小時`]);
+  }
+  rows.push(['預估應額外給付的加班費', `${r.pay.toLocaleString('zh-TW')} 元`]);
+
+  rows.forEach(([label, value]) => {
+    const row = document.createElement('p');
+    row.className = 'tool-result-row';
+    row.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+    detail.appendChild(row);
+  });
+  container.appendChild(detail);
+
+  if (r.diff !== null) {
+    const diffNote = document.createElement('p');
+    diffNote.className = 'tool-result-note';
+    if (r.diff > 0) {
+      diffNote.textContent = `公司實際給付 ${r.actualPaid.toLocaleString('zh-TW')} 元，比試算金額少約 ${r.diff.toLocaleString('zh-TW')} 元，不代表雇主一定違法，建議先確認雙方計算方式是否一致。`;
+    } else if (r.diff < 0) {
+      diffNote.textContent = `公司實際給付 ${r.actualPaid.toLocaleString('zh-TW')} 元，比試算金額多約 ${Math.abs(r.diff).toLocaleString('zh-TW')} 元。`;
+    } else {
+      diffNote.textContent = '公司實際給付金額與試算結果一致。';
+    }
+    container.appendChild(diffNote);
+  }
+
+  const methodNote = document.createElement('p');
+  methodNote.className = 'tool-caveat';
+  methodNote.textContent = r.dayType === 'restday'
+    ? '休息日「1-2小時／3-8小時／9-12小時」三級距是官方對月薪制勞工的換算範例，不是條文逐字規定的倍率；平日每小時工資額（月薪÷240小時）也是勞動部函釋與官方試算系統採用的推算方式。'
+    : '平日每小時工資額（月薪÷240小時）是勞動部函釋與官方試算系統採用的推算方式，非條文逐字規定。';
+  container.appendChild(methodNote);
+
+  const capNote = document.createElement('p');
+  capNote.className = 'tool-result-note';
+  capNote.textContent = `提醒：每月延長工時合計原則上不得超過${r.monthlyOvertimeCapHours}小時（經工會或勞資會議同意可達54小時，但每3個月不得超過138小時），請自行確認當月累計時數。`;
+  container.appendChild(capNote);
+
+  const source = document.createElement('a');
+  source.className = 'myth-link';
+  source.href = r.sourceUrl;
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.textContent = '查看全國法規資料庫原文（勞動基準法第24條）→';
   container.appendChild(source);
 }
 
@@ -2170,6 +2308,8 @@ async function init() {
     renderAnnualLeaveToolPage();
   } else if (page === 'tool-severance') {
     renderSeveranceToolPage();
+  } else if (page === 'tool-overtime') {
+    renderOvertimeToolPage();
   }
 
   if (location.hash) {
