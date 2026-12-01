@@ -371,37 +371,6 @@ function renderHotGuides(guides, categories) {
   });
 }
 
-const MYTH_ENTRY_ICON = '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>';
-
-function renderMythEntryCard(container) {
-  if (!container) return;
-  container.innerHTML = '';
-
-  const link = document.createElement('a');
-  link.className = 'nav-card myths-entry-card';
-  link.href = 'myths.html';
-
-  const icon = document.createElement('span');
-  icon.className = 'group-icon';
-  icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MYTH_ENTRY_ICON}</svg>`;
-  link.appendChild(icon);
-
-  const text = document.createElement('span');
-  text.className = 'nav-card-text';
-  const title = document.createElement('span');
-  title.className = 'nav-card-title';
-  title.textContent = '職場法律迷思';
-  text.appendChild(title);
-  const desc = document.createElement('span');
-  desc.className = 'nav-card-desc';
-  desc.textContent = '試用期保障、離職核准、加班費、扣薪…6 個常見誤解一次破解';
-  text.appendChild(desc);
-  link.appendChild(text);
-
-  link.appendChild(createCardArrow());
-  container.appendChild(link);
-}
-
 function renderMythsPage(data) {
   updatePageMeta('職場法律迷思｜職場勞基法情境速查', '試用期保障、離職核准、月薪制加班費、扣薪、工作規則效力、特休歸零——6個常見職場法律迷思，白話解釋適用條件與例外，附相關法條。');
   renderMythFilters(document.getElementById('myths-filters'), data.myths);
@@ -1713,7 +1682,6 @@ function itemMatchesFilters(item, category, state) {
 function renderOverviewPage(data) {
   renderIdentityBar(document.getElementById('identity-bar'));
   renderHotGuides((window.LAW_GUIDE_DATA || { guides: [] }).guides, data.categories);
-  renderMythEntryCard(document.getElementById('myths-entry'));
   renderScenarioNav(data.scenarios);
   renderBigGroupCards(data.bigGroups, document.getElementById('big-groups'));
 
