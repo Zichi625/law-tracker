@@ -340,7 +340,42 @@ function renderMythEntryCard(container) {
 
 function renderMythsPage(data) {
   updatePageMeta('職場法律迷思｜職場勞基法情境速查', '試用期保障、離職核准、月薪制加班費、扣薪、工作規則效力、特休歸零——6個常見職場法律迷思，白話解釋適用條件與例外，附相關法條。');
+  renderMythFilters(document.getElementById('myths-filters'), data.myths);
   renderMyths(data.myths, data.categories);
+}
+
+function renderMythFilters(container, myths) {
+  if (!container) return;
+  container.innerHTML = '';
+
+  const topics = [];
+  (myths || []).forEach(myth => {
+    if (myth.topicCategory && !topics.includes(myth.topicCategory)) {
+      topics.push(myth.topicCategory);
+    }
+  });
+  if (topics.length === 0) return;
+
+  const group = document.createElement('div');
+  group.className = 'chip-group';
+
+  ['全部', ...topics].forEach(label => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    if (label === '全部') chip.classList.add('active');
+    chip.textContent = label;
+    chip.addEventListener('click', () => {
+      group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      document.querySelectorAll('#myths-grid .myth-card').forEach(card => {
+        card.hidden = label !== '全部' && card.dataset.topic !== label;
+      });
+    });
+    group.appendChild(chip);
+  });
+
+  container.appendChild(group);
 }
 
 function renderMyths(myths, categories) {
@@ -351,22 +386,67 @@ function renderMyths(myths, categories) {
   (myths || []).forEach(myth => {
     const card = document.createElement('article');
     card.className = 'item-card myth-card';
+    card.dataset.topic = myth.topicCategory || '';
+
+    const relatedLinks = (myth.relatedCategoryIds && myth.relatedCategoryIds.length
+      ? myth.relatedCategoryIds
+      : (myth.relatedCategoryId ? [{ categoryId: myth.relatedCategoryId, label: myth.relatedLabel }] : [])
+    ).map(ref => ({ ...ref, category: getCategoryById(categories, ref.categoryId) }))
+      .filter(ref => ref.category);
+
+    const top = document.createElement('div');
+    top.className = 'myth-card-top';
+
+    const topicLabel = document.createElement('p');
+    topicLabel.className = 'myth-topic-label';
+    topicLabel.textContent = (relatedLinks[0] && relatedLinks[0].category.name) || myth.topicCategory || '';
+    top.appendChild(topicLabel);
+
+    const claimRow = document.createElement('div');
+    claimRow.className = 'myth-claim-row';
+    const badge = document.createElement('span');
+    badge.className = 'myth-claim-badge';
+    badge.textContent = '✕';
+    badge.setAttribute('aria-hidden', 'true');
+    claimRow.appendChild(badge);
+    const claimText = document.createElement('span');
+    claimText.className = 'myth-claim-text';
+    claimText.textContent = myth.claim;
+    claimRow.appendChild(claimText);
+    top.appendChild(claimRow);
+
+    if (myth.truthShort) {
+      const truth = document.createElement('div');
+      truth.className = 'myth-truth-preview';
+      const truthIcon = document.createElement('span');
+      truthIcon.className = 'myth-truth-icon';
+      truthIcon.textContent = '✓';
+      truthIcon.setAttribute('aria-hidden', 'true');
+      truth.appendChild(truthIcon);
+      const truthBody = document.createElement('div');
+      const truthLabel = document.createElement('p');
+      truthLabel.className = 'myth-truth-label';
+      truthLabel.textContent = '法律真相';
+      truthBody.appendChild(truthLabel);
+      const truthText = document.createElement('p');
+      truthText.className = 'myth-truth-text';
+      truthText.textContent = myth.truthShort;
+      truthBody.appendChild(truthText);
+      truth.appendChild(truthBody);
+      top.appendChild(truth);
+    }
+
+    card.appendChild(top);
 
     const toggleBtn = document.createElement('button');
     toggleBtn.type = 'button';
     toggleBtn.className = 'toggle-btn myth-toggle';
     toggleBtn.setAttribute('aria-expanded', 'false');
 
-    const badge = document.createElement('span');
-    badge.className = 'myth-claim-badge';
-    badge.textContent = '✕';
-    badge.setAttribute('aria-hidden', 'true');
-    toggleBtn.appendChild(badge);
-
-    const claimText = document.createElement('span');
-    claimText.className = 'myth-claim-text';
-    claimText.textContent = myth.claim;
-    toggleBtn.appendChild(claimText);
+    const lawPreview = document.createElement('span');
+    lawPreview.className = 'myth-law-preview';
+    lawPreview.textContent = myth.lawRefs || '查看詳細說明';
+    toggleBtn.appendChild(lawPreview);
 
     const toggleIcon = document.createElement('span');
     toggleIcon.className = 'toggle-icon myth-toggle-icon';
@@ -402,15 +482,29 @@ function renderMyths(myths, categories) {
       detail.appendChild(law);
     }
 
-    if (myth.relatedCategoryId) {
-      const category = getCategoryById(categories, myth.relatedCategoryId);
-      if (category) {
-        const link = document.createElement('a');
-        link.className = 'myth-link';
-        link.href = `category.html?cat=${encodeURIComponent(myth.relatedCategoryId)}`;
-        link.textContent = myth.relatedLabel || `查看完整「${category.name}」整理 →`;
-        detail.appendChild(link);
-      }
+    if (myth.officialSourceUrl) {
+      const sourceLink = document.createElement('a');
+      sourceLink.className = 'myth-link';
+      sourceLink.href = myth.officialSourceUrl;
+      sourceLink.target = '_blank';
+      sourceLink.rel = 'noopener noreferrer';
+      sourceLink.textContent = '查看全國法規資料庫原文 →';
+      detail.appendChild(sourceLink);
+    }
+
+    relatedLinks.forEach(ref => {
+      const link = document.createElement('a');
+      link.className = 'myth-link';
+      link.href = `category.html?cat=${encodeURIComponent(ref.categoryId)}`;
+      link.textContent = ref.label || `查看完整「${ref.category.name}」整理 →`;
+      detail.appendChild(link);
+    });
+
+    if (myth.lastVerifiedAt) {
+      const verified = document.createElement('p');
+      verified.className = 'myth-verified';
+      verified.textContent = `最後查證日期：${myth.lastVerifiedAt}`;
+      detail.appendChild(verified);
     }
 
     card.appendChild(detail);

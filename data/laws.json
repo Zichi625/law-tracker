@@ -3880,7 +3880,18 @@
       "exceptionsNote": "不過法院實務見解不完全一致：多數法院判決傾向把試用期視為「契約締結前的考核階段」，給雇主較大的解僱彈性，不一定要求具備法定資遣事由，實際結果依個案事實與審理法院見解而定。",
       "lawRefs": "勞動基準法第11、12條；勞動部（86）台勞資二字第035588號函",
       "relatedCategoryId": "labor-contract-probation",
-      "relatedLabel": "查看完整「勞動契約與試用期規定」整理 →"
+      "relatedLabel": "查看完整「勞動契約與試用期規定」整理 →",
+      "topicCategory": "試用期",
+      "truthShort": "試用期仍受勞基法資遣與解僱規定保障。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=11",
+      "lastVerifiedAt": "2026-12-01",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "labor-contract-probation",
+          "label": "查看完整「勞動契約與試用期規定」整理 →"
+        }
+      ]
     },
     {
       "id": "myth-resignation-needs-approval",
@@ -3889,7 +3900,18 @@
       "exceptionsNote": "要注意的是預告天數：做滿3個月以上未滿1年要提前10天、1年以上未滿3年要提前20天、3年以上要提前30天；另外自請離職是沒有「謀職假」的，這項只有被公司資遣的人才有。",
       "lawRefs": "勞動基準法第15條第2項準用第16條第1項",
       "relatedCategoryId": "resignation-notice",
-      "relatedLabel": "查看完整「離職預告期與謀職假」整理 →"
+      "relatedLabel": "查看完整「離職預告期與謀職假」整理 →",
+      "topicCategory": "離職",
+      "truthShort": "不定期契約勞工只要依年資預告雇主即可離職，不需主管核准。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=15",
+      "lastVerifiedAt": "2026-12-01",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "resignation-notice",
+          "label": "查看完整「離職預告期與謀職假」整理 →"
+        }
+      ]
     },
     {
       "id": "myth-salaried-no-overtime",
@@ -3898,7 +3920,18 @@
       "exceptionsNote": "真正的例外，是職務經勞動部「個別核定公告」為責任制（第84條之1），且雇主已報請地方主管機關核備，才可以另行約定工時與加班費方式；核定名單會不定期調整，一旦職務被移出名單就要立刻恢復一般規定。",
       "lawRefs": "勞動基準法第24條、第84條之1",
       "relatedCategoryId": "overtime-pay",
-      "relatedLabel": "查看完整「加班費規定」整理 →"
+      "relatedLabel": "查看完整「加班費規定」整理 →",
+      "topicCategory": "工時",
+      "truthShort": "月薪制不影響加班費，有加班事實就要依法給付。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=24",
+      "lastVerifiedAt": "2026-12-01",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "overtime-pay",
+          "label": "查看完整「加班費規定」整理 →"
+        }
+      ]
     },
     {
       "id": "myth-employer-can-deduct-wages",
@@ -3907,7 +3940,18 @@
       "exceptionsNote": "例外是法令另有規定（例如代扣所得稅、勞健保費自負額），或是勞雇雙方另有約定且出於勞工真實同意、不損害勞工權益（例如員工同意分期扣還代墊款）。",
       "lawRefs": "勞動基準法第22條",
       "relatedCategoryId": "wage-definition",
-      "relatedLabel": "查看完整「工資定義與工資明細」整理 →"
+      "relatedLabel": "查看完整「工資定義與工資明細」整理 →",
+      "topicCategory": "薪資",
+      "truthShort": "工資應全額直接給付勞工本人，公司不能任意片面扣款。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=22",
+      "lastVerifiedAt": "2026-12-01",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "wage-definition",
+          "label": "查看完整「工資定義與工資明細」整理 →"
+        }
+      ]
     },
     {
       "id": "myth-work-rules-override-law",
@@ -3916,7 +3960,13 @@
       "exceptionsNote": "工作規則仍然有效的部分，是指沒有牴觸法令、且經合法訂定程序的內容；勞基法本身是最低標準，公司當然可以在工作規則裡給比法律更優渥的待遇。",
       "lawRefs": "勞動基準法第71條",
       "relatedCategoryId": null,
-      "relatedLabel": null
+      "relatedLabel": null,
+      "topicCategory": "契約",
+      "truthShort": "工作規則牴觸勞基法強制規定的部分當然無效。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=71",
+      "lastVerifiedAt": "2026-12-01",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": []
     },
     {
       "id": "myth-annual-leave-expires",
@@ -3925,7 +3975,18 @@
       "exceptionsNote": "唯一例外是勞雇雙方協商同意，把沒休完的日數遞延到次一年度實施；遞延期滿後如果還有沒休完的日數，雇主一樣要發給工資，不能再繼續遞延。",
       "lawRefs": "勞動基準法第38條第4項、勞動基準法施行細則第24條之1",
       "relatedCategoryId": "annual-leave",
-      "relatedLabel": "查看完整「特別休假」整理 →"
+      "relatedLabel": "查看完整「特別休假」整理 →",
+      "topicCategory": "休假",
+      "truthShort": "特休沒休完原則上雇主要發給工資，不能逾期作廢。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38",
+      "lastVerifiedAt": "2026-12-01",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "annual-leave",
+          "label": "查看完整「特別休假」整理 →"
+        }
+      ]
     }
   ]
 }
