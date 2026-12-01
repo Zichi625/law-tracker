@@ -307,6 +307,59 @@ function renderHotGuides(guides, categories) {
   });
 }
 
+function renderMyths(myths, categories) {
+  const container = document.getElementById('myths-grid');
+  if (!container) return;
+  container.innerHTML = '';
+
+  (myths || []).forEach(myth => {
+    const card = document.createElement('article');
+    card.className = 'myth-card';
+
+    const claim = document.createElement('p');
+    claim.className = 'myth-claim';
+    const badge = document.createElement('span');
+    badge.className = 'myth-claim-badge';
+    badge.textContent = '✕';
+    badge.setAttribute('aria-hidden', 'true');
+    claim.appendChild(badge);
+    claim.appendChild(document.createTextNode(myth.claim));
+    card.appendChild(claim);
+
+    const explanation = document.createElement('p');
+    explanation.className = 'myth-explanation';
+    explanation.textContent = myth.explanation;
+    card.appendChild(explanation);
+
+    if (myth.exceptionsNote) {
+      const exceptions = document.createElement('p');
+      exceptions.className = 'myth-exceptions';
+      exceptions.textContent = `適用條件與例外：${myth.exceptionsNote}`;
+      card.appendChild(exceptions);
+    }
+
+    if (myth.lawRefs) {
+      const law = document.createElement('p');
+      law.className = 'myth-law';
+      law.textContent = `相關法條：${myth.lawRefs}`;
+      card.appendChild(law);
+    }
+
+    if (myth.relatedCategoryId) {
+      const category = getCategoryById(categories, myth.relatedCategoryId);
+      if (category) {
+        const link = document.createElement('a');
+        link.className = 'myth-link';
+        link.href = `category.html?cat=${encodeURIComponent(myth.relatedCategoryId)}`;
+        link.textContent = myth.relatedLabel || `查看完整「${category.name}」整理 →`;
+        card.appendChild(link);
+      }
+    }
+
+    container.appendChild(card);
+  });
+}
+
 function getVisibleQuestions(guide, answers) {
   return guide.questions.filter(q => !q.showIf || q.showIf(answers));
 }
@@ -728,6 +781,25 @@ function createDetailSection(headingText, bodyText) {
   return section;
 }
 
+function createListDetailSection(headingText, items) {
+  if (!items || !items.length) return null;
+  const section = document.createElement('div');
+  section.className = 'detail-section';
+  const heading = document.createElement('div');
+  heading.className = 'detail-heading';
+  heading.textContent = headingText;
+  section.appendChild(heading);
+  const list = document.createElement('ul');
+  list.className = 'detail-list';
+  items.forEach(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    list.appendChild(li);
+  });
+  section.appendChild(list);
+  return section;
+}
+
 function createDatesSection(item, statusDetail) {
   const section = document.createElement('div');
   section.className = 'detail-section';
@@ -886,6 +958,12 @@ function createItemCard(item, category, identity = 'all', allItemsById = new Map
 
   const appliesToSection = createDetailSection('適用對象', item.appliesTo);
   if (appliesToSection) detail.appendChild(appliesToSection);
+
+  const exceptionsSection = createListDetailSection('例外情況', item.exceptions);
+  if (exceptionsSection) detail.appendChild(exceptionsSection);
+
+  const commonScenariosSection = createListDetailSection('常見職場情境', item.commonScenarios);
+  if (commonScenariosSection) detail.appendChild(commonScenariosSection);
 
   const fullSummarySection = createDetailSection('完整背景與變動內容', item.summary);
   if (fullSummarySection) detail.appendChild(fullSummarySection);
@@ -1419,6 +1497,7 @@ function itemMatchesFilters(item, category, state) {
 function renderOverviewPage(data) {
   renderIdentityBar(document.getElementById('identity-bar'));
   renderHotGuides((window.LAW_GUIDE_DATA || { guides: [] }).guides, data.categories);
+  renderMyths(data.myths, data.categories);
   renderScenarioNav(data.scenarios);
   renderBigGroupCards(data.bigGroups, document.getElementById('big-groups'));
 

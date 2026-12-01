@@ -1372,3 +1372,102 @@ header h1 {
     flex-direction: column;
   }
 }
+
+/* ===== 2026-12 職場法律迷思區塊 ===== */
+.myths-section {
+  margin: 28px 0 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e7;
+}
+
+.myths-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.myth-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e7;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.myth-claim {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.myth-claim-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.myth-explanation {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.myth-exceptions {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #3f3f46;
+  background: #fdf6ee;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+
+.myth-law {
+  font-size: 12px;
+  color: #6e6e73;
+  margin: 0 0 8px;
+}
+
+.myth-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-color);
+  text-decoration: none;
+}
+
+.myth-link:hover,
+.myth-link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 900px) {
+  .myths-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== 2026-12 法規卡片新增「例外情況」「常見職場情境」區塊 ===== */
+.detail-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.detail-list li {
+  margin-bottom: 4px;
+}
+
+.detail-list li:last-child {
+  margin-bottom: 0;
+}
