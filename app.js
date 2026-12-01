@@ -349,7 +349,7 @@ const TOOLBOX_TOOLS = [
     name: '資遣費試算',
     desc: '勞退新制資遣費試算，附平均工資白話說明',
     href: 'tools-severance.html',
-    available: false,
+    available: true,
     color: '#5e7493',
     soft: '#e5e9ee',
     icon: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/>'
@@ -536,6 +536,112 @@ function renderAnnualLeaveResult(container, r) {
   source.target = '_blank';
   source.rel = 'noopener noreferrer';
   source.textContent = '查看全國法規資料庫原文（勞動基準法第38條）→';
+  container.appendChild(source);
+}
+
+function renderSeveranceToolPage() {
+  updatePageMeta(
+    '資遣費試算｜職場勞基法情境速查',
+    '依到職日期、契約終止日期與月平均工資，試算勞退新制資遣費，並說明平均工資的官方計算方式與相關離職權益。'
+  );
+
+  const verifiedDateEl = document.getElementById('sv-verified-date');
+  if (verifiedDateEl) verifiedDateEl.textContent = CALCULATORS_LAST_VERIFIED;
+
+  const form = document.getElementById('severance-form');
+  const resultPanel = document.getElementById('sv-result');
+  if (!form || !resultPanel) return;
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const hireDateValue = document.getElementById('sv-hire-date').value;
+    const terminationDateValue = document.getElementById('sv-termination-date').value;
+    if (!hireDateValue || !terminationDateValue) return;
+
+    let result;
+    try {
+      result = calculateSeverancePay({
+        hireDate: hireDateValue,
+        terminationDate: terminationDateValue,
+        pensionScheme: document.getElementById('sv-scheme').value,
+        terminationReason: document.getElementById('sv-reason').value,
+        averageMonthlyWage: document.getElementById('sv-avg-wage').value
+      });
+    } catch (err) {
+      resultPanel.hidden = false;
+      resultPanel.innerHTML = `<p class="tool-error">${err.message}</p>`;
+      return;
+    }
+
+    renderSeveranceResult(resultPanel, result);
+  });
+}
+
+function renderSeveranceResult(container, r) {
+  container.hidden = false;
+  container.innerHTML = '';
+
+  if (!r.supported) {
+    const note = document.createElement('p');
+    note.className = 'tool-caveat';
+    note.textContent = r.note;
+    container.appendChild(note);
+
+    const link = document.createElement('a');
+    link.className = 'myth-link';
+    link.href = r.officialUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '前往勞動部資遣費試算系統 →';
+    container.appendChild(link);
+    return;
+  }
+
+  const summary = document.createElement('div');
+  summary.className = 'tool-result-summary';
+  const figure = document.createElement('p');
+  figure.className = 'tool-result-figure';
+  figure.innerHTML = `約 ${r.severancePay.toLocaleString('zh-TW')} 元<span>預估資遣費金額</span>`;
+  summary.appendChild(figure);
+  const sub = document.createElement('p');
+  sub.className = 'tool-result-sub';
+  sub.textContent = `年資 ${r.wholeYears} 年 ${r.remainderMonths} 個月 ${r.remainderDays} 天，資遣費基數 ${r.severanceMonths.toFixed(4)} 個月`;
+  summary.appendChild(sub);
+  container.appendChild(summary);
+
+  const detail = document.createElement('div');
+  detail.className = 'tool-result-detail';
+  [
+    ['月平均工資', `${r.averageMonthlyWage.toLocaleString('zh-TW')} 元`],
+    ['年資換算（年）', r.yearEquivalent.toFixed(4)],
+    ['資遣費基數（月）', r.severanceMonths.toFixed(4)],
+    ['預估資遣費', `${r.severancePay.toLocaleString('zh-TW')} 元`]
+  ].forEach(([label, value]) => {
+    const row = document.createElement('p');
+    row.className = 'tool-result-row';
+    row.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+    detail.appendChild(row);
+  });
+  container.appendChild(detail);
+
+  if (r.isCapped) {
+    const capNote = document.createElement('p');
+    capNote.className = 'tool-result-note';
+    capNote.textContent = '你的年資換算已超過12年，資遣費基數依法封頂在6個月，不會再往上增加。';
+    container.appendChild(capNote);
+  }
+
+  const reasonNote = document.createElement('p');
+  reasonNote.className = 'tool-caveat';
+  reasonNote.textContent = '試算金額僅供參考，不代表雇主終止契約一定合法或違法；實際是否符合資遣要件，須以終止契約的事由是否符合勞動基準法規定為準，雇主應於終止契約後30日內發給資遣費。';
+  container.appendChild(reasonNote);
+
+  const source = document.createElement('a');
+  source.className = 'myth-link';
+  source.href = r.sourceUrl;
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.textContent = '查看全國法規資料庫原文（勞工退休金條例第12條）→';
   container.appendChild(source);
 }
 
@@ -2062,6 +2168,8 @@ async function init() {
     renderToolsPage();
   } else if (page === 'tool-annual-leave') {
     renderAnnualLeaveToolPage();
+  } else if (page === 'tool-severance') {
+    renderSeveranceToolPage();
   }
 
   if (location.hash) {

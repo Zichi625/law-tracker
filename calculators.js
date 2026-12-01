@@ -126,12 +126,111 @@ function calculateAnnualLeave(input) {
   };
 }
 
+// ===== 資遣費（勞工退休金條例第12條，僅支援勞退新制） =====
+// 平均工資（勞基法第2條第4款）本站採直接輸入「月平均工資」，不在這裡重新計算，
+// 介面上會另外說明官方公式，避免把當月本薪誤當平均工資輸入。
+
+const SEVERANCE_SOURCE_URL = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030020&flno=12';
+const SEVERANCE_OFFICIAL_CALCULATOR_URL = 'https://calcr2.mol.gov.tw/SeverancePay';
+const NEW_SCHEME_START_DATE = '2005-07-01';
+const SEVERANCE_NOT_ELIGIBLE_REASONS = ['employer-12', 'voluntary'];
+
+/**
+ * 計算勞退新制資遣費（僅支援到職日在2005年7月1日（含）之後的新制年資）。
+ * @param {Object} input
+ * @param {string|Date} input.hireDate 到職日期
+ * @param {string|Date} input.terminationDate 勞動契約終止日期
+ * @param {string} [input.terminationReason] 終止事由：employer-11／employee-14／employer-12／voluntary／other
+ * @param {string} [input.pensionScheme] 'new'（預設，僅支援此項）／'old'／'mixed'
+ * @param {number} input.averageMonthlyWage 月平均工資
+ */
+function calculateSeverancePay(input) {
+  const hireDate = new Date(input.hireDate);
+  const terminationDate = new Date(input.terminationDate);
+
+  if (Number.isNaN(hireDate.getTime())) {
+    throw new Error('到職日期格式不正確');
+  }
+  if (Number.isNaN(terminationDate.getTime())) {
+    throw new Error('勞動契約終止日期格式不正確');
+  }
+  if (terminationDate.getTime() < hireDate.getTime()) {
+    throw new Error('勞動契約終止日期不能早於到職日期');
+  }
+
+  const reason = input.terminationReason || 'other';
+  const scheme = input.pensionScheme || 'new';
+
+  if (scheme !== 'new') {
+    return {
+      supported: false,
+      reasonCode: 'scheme',
+      note: '本站目前只支援勞退新制的資遣費試算。舊制或新舊制混合年資的計算方式較複雜，請改用勞動部官方試算系統。',
+      officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL
+    };
+  }
+
+  if (hireDate.getTime() < new Date(NEW_SCHEME_START_DATE).getTime()) {
+    return {
+      supported: false,
+      reasonCode: 'pre-2005',
+      note: '到職日期早於2005年7月1日（勞退新制上路日），代表你同時有新舊制年資，計算方式較複雜，本站尚未支援，請改用勞動部官方試算系統。',
+      officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL
+    };
+  }
+
+  if (SEVERANCE_NOT_ELIGIBLE_REASONS.includes(reason)) {
+    return {
+      supported: false,
+      reasonCode: 'not-eligible',
+      note: reason === 'voluntary'
+        ? '勞工自請離職（非被迫辭職）的情況，原則上雇主不須給付資遣費。'
+        : '雇主依勞動基準法第12條終止契約（例如嚴重違反工作規則、曠職等情形）時，雇主不須給付資遣費。',
+      officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL
+    };
+  }
+
+  const avgWage = Number(input.averageMonthlyWage);
+  if (!avgWage || avgWage <= 0) {
+    throw new Error('請輸入月平均工資');
+  }
+
+  const wholeMonths = fullMonthsElapsed(hireDate, terminationDate);
+  const monthsAnniversary = addMonths(hireDate, wholeMonths);
+  const remainderDays = Math.round((terminationDate.getTime() - monthsAnniversary.getTime()) / 86400000);
+  const wholeYears = Math.floor(wholeMonths / 12);
+  const remainderMonths = wholeMonths % 12;
+
+  // 畸零年資換算：官方範例採「月數 + 日數/30」併入年資比例，詳見查證報告。
+  const yearEquivalent = wholeYears + (remainderMonths + remainderDays / 30) / 12;
+  const rawSeveranceMonths = yearEquivalent * 0.5;
+  const severanceMonths = Math.min(rawSeveranceMonths, 6);
+  const severancePay = Math.round(avgWage * severanceMonths);
+
+  return {
+    supported: true,
+    reason,
+    wholeYears,
+    remainderMonths,
+    remainderDays,
+    yearEquivalent,
+    severanceMonths,
+    isCapped: rawSeveranceMonths > 6,
+    averageMonthlyWage: avgWage,
+    severancePay,
+    sourceUrl: SEVERANCE_SOURCE_URL,
+    officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL,
+    lastVerifiedAt: CALCULATORS_LAST_VERIFIED
+  };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     addMonths,
     fullMonthsElapsed,
     getStatutoryAnnualLeaveDays,
     nextAnnualLeaveMilestone,
-    calculateAnnualLeave
+    calculateAnnualLeave,
+    calculateSeverancePay
   };
 }

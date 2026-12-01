@@ -24,6 +24,7 @@ urls = [
     (f"{BASE_URL}/myths.html", TODAY),
     (f"{BASE_URL}/tools.html", TODAY),
     (f"{BASE_URL}/tools-annual-leave.html", TODAY),
+    (f"{BASE_URL}/tools-severance.html", TODAY),
 ]
 
 for g in data["bigGroups"]:
