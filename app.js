@@ -1174,6 +1174,71 @@ function renderMyths(myths, categories) {
   });
 }
 
+const MYTH_HIGHLIGHT_COUNT = 3;
+
+function renderMythHighlights(containerEl, myths, categories) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+
+  (myths || []).slice(0, MYTH_HIGHLIGHT_COUNT).forEach(myth => {
+    const relatedLinks = (myth.relatedCategoryIds && myth.relatedCategoryIds.length
+      ? myth.relatedCategoryIds
+      : (myth.relatedCategoryId ? [{ categoryId: myth.relatedCategoryId, label: myth.relatedLabel }] : [])
+    ).map(ref => ({ ...ref, category: getCategoryById(categories, ref.categoryId) }))
+      .filter(ref => ref.category);
+
+    const card = document.createElement('a');
+    card.className = 'myth-highlight-card';
+    card.href = 'myths.html';
+
+    const topicLabel = document.createElement('p');
+    topicLabel.className = 'myth-topic-label';
+    topicLabel.textContent = (relatedLinks[0] && relatedLinks[0].category.name) || myth.topicCategory || '';
+    card.appendChild(topicLabel);
+
+    const claimRow = document.createElement('div');
+    claimRow.className = 'myth-claim-row';
+    const badge = document.createElement('span');
+    badge.className = 'myth-claim-badge';
+    badge.textContent = '✕';
+    badge.setAttribute('aria-hidden', 'true');
+    claimRow.appendChild(badge);
+    const claimText = document.createElement('span');
+    claimText.className = 'myth-claim-text';
+    claimText.textContent = myth.claim;
+    claimRow.appendChild(claimText);
+    card.appendChild(claimRow);
+
+    if (myth.truthShort) {
+      const truth = document.createElement('div');
+      truth.className = 'myth-truth-preview';
+      const truthIcon = document.createElement('span');
+      truthIcon.className = 'myth-truth-icon';
+      truthIcon.textContent = '✓';
+      truthIcon.setAttribute('aria-hidden', 'true');
+      truth.appendChild(truthIcon);
+      const truthBody = document.createElement('div');
+      const truthLabel = document.createElement('p');
+      truthLabel.className = 'myth-truth-label';
+      truthLabel.textContent = '法律真相';
+      truthBody.appendChild(truthLabel);
+      const truthText = document.createElement('p');
+      truthText.className = 'myth-truth-text';
+      truthText.textContent = myth.truthShort;
+      truthBody.appendChild(truthText);
+      truth.appendChild(truthBody);
+      card.appendChild(truth);
+    }
+
+    const link = document.createElement('span');
+    link.className = 'myth-highlight-link';
+    link.textContent = '查看完整說明 →';
+    card.appendChild(link);
+
+    containerEl.appendChild(card);
+  });
+}
+
 function getVisibleQuestions(guide, answers) {
   return guide.questions.filter(q => !q.showIf || q.showIf(answers));
 }
@@ -2314,12 +2379,13 @@ function renderOverviewPage(data) {
   renderToolCards(document.getElementById('toolbox-cards'));
   renderScenarioNav(data.scenarios);
   renderBigGroupCards(data.bigGroups, document.getElementById('big-groups'));
+  renderMythHighlights(document.getElementById('myth-highlights'), data.myths, data.categories);
 
   const scenarioSearchInput = document.getElementById('scenario-search-input');
   const scenarioSearchResults = document.getElementById('scenario-search-results');
   if (scenarioSearchInput && scenarioSearchResults) {
     const scenarioSearchIndex = buildScenarioSearchIndex(data);
-    scenarioSearchInput.addEventListener('input', () => {
+    const runScenarioSearch = () => {
       const query = scenarioSearchInput.value.trim();
       if (!query) {
         scenarioSearchResults.innerHTML = '';
@@ -2329,6 +2395,15 @@ function renderOverviewPage(data) {
       scenarioSearchResults.hidden = false;
       const matches = findClosestMatches(query, scenarioSearchIndex, SCENARIO_SEARCH_MAX_RESULTS);
       renderScenarioSearchResults(scenarioSearchResults, matches);
+    };
+    scenarioSearchInput.addEventListener('input', runScenarioSearch);
+
+    document.querySelectorAll('.quick-keyword-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scenarioSearchInput.value = btn.dataset.keyword || '';
+        scenarioSearchInput.focus();
+        runScenarioSearch();
+      });
     });
   }
 

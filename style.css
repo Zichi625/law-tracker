@@ -253,7 +253,8 @@ header h1 {
 
 .big-groups-grid,
 .hot-guides-grid,
-.toolbox-grid {
+.toolbox-grid,
+.myth-highlight-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
@@ -1030,6 +1031,20 @@ header h1 {
   margin: 0 0 12px;
 }
 
+.hero-headline {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--brand-color);
+  margin: 10px 0 6px;
+}
+
+.hero-subtitle {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #3f3f46;
+  margin: 0 0 14px;
+}
+
 .identity-bar {
   display: flex;
   align-items: center;
@@ -1318,6 +1333,7 @@ header h1 {
   .breadcrumb,
   .search-section,
   .big-groups-section,
+  .myth-highlights-section,
   .hot-guides-section,
   .scenario-nav-details,
   .guide-progress,
@@ -1358,6 +1374,10 @@ header h1 {
   .toolbox-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .myth-highlight-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ===== 2026-11 首頁優化：檢核標籤、搜尋、卡片按鈕、導流卡、頁尾 ===== */
@@ -1393,6 +1413,79 @@ header h1 {
 
 .search-input--keyword {
   margin-bottom: 8px;
+}
+
+.quick-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 10px 0 4px;
+}
+
+.quick-keywords-label {
+  font-size: 12.5px;
+  color: #9a9a9f;
+}
+
+.quick-keyword-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--brand-color);
+  background: var(--brand-color-soft);
+  border: 1px solid #cfd8d5;
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.quick-keyword-btn:hover,
+.quick-keyword-btn:focus-visible {
+  background: var(--brand-color-hover);
+}
+
+.section-more-link {
+  margin: 10px 0 0;
+}
+
+.section-more-link a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-color);
+  text-decoration: none;
+}
+
+.section-more-link a:hover,
+.section-more-link a:focus-visible {
+  text-decoration: underline;
+}
+
+.myth-highlight-card {
+  display: block;
+  background: #ffffff;
+  border: 1px solid #e5e5e7;
+  border-radius: 10px;
+  padding: 16px;
+  text-decoration: none;
+  color: #1d1d1f;
+}
+
+.myth-highlight-card:hover,
+.myth-highlight-card:focus-visible {
+  border-color: var(--brand-color);
+  background: var(--brand-color-soft);
+}
+
+.myth-highlight-card .myth-truth-preview {
+  margin-top: 10px;
+}
+
+.myth-highlight-link {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-color);
 }
 
 .search-input:focus {
