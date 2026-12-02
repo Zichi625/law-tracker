@@ -254,68 +254,89 @@
   </script>
 </head>
 <body data-page="overview">
-  <main class="container">
+  <main class="container pf-container">
     <div id="site-navbar"></div>
-    <header>
-      <div class="hero-banner">
-        <img src="images/hero-banner.jpg" alt="多角人才勞動法規指南：從你的工作情境出發，了解規定與下一步" class="hero-banner-img">
+
+    <header id="scenario-query" class="pf-hero">
+      <div class="pf-hero-text">
+        <h1 class="pf-hero-title">把複雜的法律，<br>變成你看得懂的<br><span class="pf-underline">日常知識。</span></h1>
+        <p class="pf-hero-tagline">懂你的職場，更懂你的權益。</p>
+        <p class="pf-hero-subtitle">從求職、上班到離職，查詢勞動法規、試算應有權益，讓每一位工作者都能讀懂與自己有關的法律。</p>
+        <div class="tagline-row">
+          <p class="site-tagline">求職者、工程師與 HR 的隨身法規速查工具</p>
+          <span id="last-refreshed" class="verified-badge"></span>
+        </div>
+        <a class="pf-hero-cta" href="#hot-topics">開始探索 →</a>
+        <div class="pf-search-wrap">
+          <input id="scenario-search-input" class="pf-search-input" type="search" placeholder="你遇到了什麼職場問題？例如：公司不給加班費、特休沒休完……">
+          <div class="quick-keywords">
+            <span class="quick-keywords-label">常見搜尋：</span>
+            <button type="button" class="quick-keyword-btn" data-keyword="加班費">加班費</button>
+            <button type="button" class="quick-keyword-btn" data-keyword="特休">特休</button>
+            <button type="button" class="quick-keyword-btn" data-keyword="資遣費">資遣費</button>
+            <button type="button" class="quick-keyword-btn" data-keyword="試用期">試用期</button>
+          </div>
+          <div id="scenario-search-results" class="scenario-search-results" hidden></div>
+        </div>
       </div>
-      <h1 class="site-title">職場勞基法情境速查</h1>
-      <p class="hero-headline">懂你的職場，更懂你的權益。</p>
-      <p class="hero-subtitle">從求職、上班到離職，查詢勞動法規、試算應有權益，讓每一位工作者都能讀懂與自己有關的法律。</p>
-      <div class="tagline-row">
-        <p class="site-tagline">求職者、工程師與 HR 的隨身法規速查工具</p>
-        <span id="last-refreshed" class="verified-badge"></span>
+      <div class="pf-hero-illus">
+        <img src="images/homepage-v2/hero-legal.png" alt="一位拿著文件的專業女性插畫，身旁有天秤與書本" loading="lazy">
       </div>
     </header>
 
     <div id="identity-bar"></div>
 
-    <section id="scenario-query" class="section search-section">
-      <input id="scenario-search-input" class="search-input" type="search" placeholder="你遇到了什麼職場問題？例如：公司不給加班費、特休沒休完……">
-      <div class="quick-keywords">
-        <span class="quick-keywords-label">常見搜尋：</span>
-        <button type="button" class="quick-keyword-btn" data-keyword="加班費">加班費</button>
-        <button type="button" class="quick-keyword-btn" data-keyword="特休">特休</button>
-        <button type="button" class="quick-keyword-btn" data-keyword="資遣費">資遣費</button>
-        <button type="button" class="quick-keyword-btn" data-keyword="試用期">試用期</button>
+    <section id="hot-topics" class="pf-section">
+      <div class="pf-section-head">
+        <div class="pf-section-head-left">
+          <span class="pf-section-bar" aria-hidden="true"></span>
+          <h2 class="pf-section-title">熱門主題</h2>
+          <span class="pf-section-desc">從生活中最常遇到的職場法律問題開始</span>
+        </div>
+        <a class="pf-section-more" href="#big-groups">查看更多 →</a>
       </div>
-      <div id="scenario-search-results" class="scenario-search-results" hidden></div>
+      <div id="pf-hot-topics" class="pf-topic-grid"></div>
     </section>
 
-    <section class="hot-guides-section">
-      <h2 class="section-title">熱門情境</h2>
-      <div id="hot-guides" class="hot-guides-grid"></div>
-
-      <details class="scenario-nav-details">
-        <summary>查看全部情境</summary>
-        <div id="scenario-nav" class="scenario-nav"></div>
-      </details>
+    <section class="pf-section">
+      <div class="pf-tools-panel">
+        <div class="pf-tools-intro">
+          <p class="pf-tools-label">TOOLS</p>
+          <p class="pf-tools-title">實用工具</p>
+          <p class="pf-tools-desc">快速試算與自我檢查，掌握自己的權益。</p>
+          <a class="pf-tools-link" href="tools.html">前往工具箱 →</a>
+        </div>
+        <div id="pf-tool-row" class="pf-tools-row"></div>
+      </div>
     </section>
 
-    <aside class="cta-card" aria-label="多角人才職涯服務">
-      <p class="cta-text">
-        <span class="cta-eyebrow">正在轉職或找工作？</span>
-        「多角人才（Multi Talent）」提供工程師與求職者一對一履歷健檢、技術職涯諮詢。
-      </p>
-      <a class="cta-link" href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">了解服務 →</a>
-    </aside>
-
-    <section class="big-groups-section">
-      <h2 class="section-title">我的權益工具箱</h2>
-      <div id="toolbox-cards" class="toolbox-grid"></div>
-    </section>
-
-    <section class="big-groups-section">
-      <h2 class="section-title">主題分類</h2>
+    <section class="pf-section">
+      <div class="pf-section-head">
+        <div class="pf-section-head-left">
+          <span class="pf-section-bar" aria-hidden="true"></span>
+          <h2 class="pf-section-title">主題分類</h2>
+          <span class="pf-section-desc">依照主題瀏覽完整分類</span>
+        </div>
+      </div>
       <div id="big-groups" class="big-groups-grid"></div>
     </section>
 
-    <section class="big-groups-section myth-highlights-section">
-      <h2 class="section-title">職場法律迷思</h2>
-      <div id="myth-highlights" class="myth-highlight-grid"></div>
-      <p class="section-more-link"><a href="myths.html">探索更多職場法律迷思 →</a></p>
+    <section class="pf-section pf-updates-section">
+      <div class="pf-section-head">
+        <div class="pf-section-head-left">
+          <span class="pf-section-bar" aria-hidden="true"></span>
+          <h2 class="pf-section-title">最新法規動態</h2>
+          <span class="pf-section-desc">掌握勞動法規修正與生效資訊</span>
+        </div>
+        <a class="pf-section-more" href="#latest-updates">查看更多 →</a>
+      </div>
+      <div id="pf-updates-list" class="pf-updates-list"></div>
     </section>
+
+    <div class="pf-cta-row">
+      <p>正在轉職或找工作？「多角人才（Multi Talent）」提供工程師與求職者一對一履歷健檢、技術職涯諮詢。</p>
+      <a href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">了解服務 →</a>
+    </div>
 
     <div class="content-column">
       <section id="latest-updates" class="section latest-section">

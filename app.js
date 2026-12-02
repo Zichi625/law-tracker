@@ -40,7 +40,28 @@ function renderNavbar(containerEl) {
   const brand = document.createElement('a');
   brand.className = 'site-navbar-brand';
   brand.href = 'index.html';
-  brand.textContent = '職場勞基法情境速查';
+
+  const brandLogo = document.createElement('img');
+  brandLogo.className = 'site-navbar-logo';
+  brandLogo.src = 'images/homepage-v2/logo-symbol.png';
+  brandLogo.alt = '';
+  brandLogo.setAttribute('aria-hidden', 'true');
+  brand.appendChild(brandLogo);
+
+  const brandText = document.createElement('span');
+  brandText.className = 'site-navbar-brand-text';
+
+  const brandCompany = document.createElement('span');
+  brandCompany.className = 'site-navbar-brand-company';
+  brandCompany.textContent = '多角人才 Multi Talent';
+  brandText.appendChild(brandCompany);
+
+  const brandName = document.createElement('span');
+  brandName.className = 'site-navbar-brand-name';
+  brandName.textContent = '職場勞基法情境速查';
+  brandText.appendChild(brandName);
+
+  brand.appendChild(brandText);
   inner.appendChild(brand);
 
   const toggle = document.createElement('button');
@@ -2373,6 +2394,88 @@ function itemMatchesFilters(item, category, state) {
   return true;
 }
 
+const HOME_HOT_TOPICS = [
+  { name: '薪資與工時', desc: '加班費、薪資、工時、扣薪', href: 'group.html?id=pay-hours', img: 'images/homepage-v2/topic-salary.png', alt: '薪資單與時鐘插畫，代表薪資與工時主題' },
+  { name: '請假與休假', desc: '特休、病假、事假、國定假日', href: 'group.html?id=leave', img: 'images/homepage-v2/topic-leave.png', alt: '月曆與沙灘椅插畫，代表請假與休假主題' },
+  { name: '勞動契約', desc: '求職、試用期、契約、工作條件', href: 'category.html?cat=labor-contract-probation', img: 'images/homepage-v2/topic-contract.png', alt: '勞動契約文件插畫，代表勞動契約主題' },
+  { name: '離職與資遣', desc: '離職預告、資遣費、非自願離職', href: 'category.html?cat=severance-pay', img: 'images/homepage-v2/topic-severance.png', alt: '紙箱與識別證插畫，代表離職與資遣主題' }
+];
+
+function renderHomeHotTopics(containerEl) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+  HOME_HOT_TOPICS.forEach(topic => {
+    const link = document.createElement('a');
+    link.className = 'pf-topic-item';
+    link.href = topic.href;
+
+    const illus = document.createElement('span');
+    illus.className = 'pf-topic-illus';
+    const img = document.createElement('img');
+    img.src = topic.img;
+    img.alt = topic.alt || topic.name;
+    img.loading = 'lazy';
+    illus.appendChild(img);
+    link.appendChild(illus);
+
+    const name = document.createElement('span');
+    name.className = 'pf-topic-name';
+    name.textContent = topic.name;
+    link.appendChild(name);
+
+    const desc = document.createElement('span');
+    desc.className = 'pf-topic-desc';
+    desc.textContent = topic.desc;
+    link.appendChild(desc);
+
+    containerEl.appendChild(link);
+  });
+}
+
+const HOME_TOOL_ICON_IMG = {
+  overtime: 'images/homepage-v2/tool-overtime.png',
+  'annual-leave': 'images/homepage-v2/tool-leave.png',
+  severance: 'images/homepage-v2/tool-severance.png',
+  checkup: 'images/homepage-v2/tool-check.png'
+};
+
+function renderHomeToolRow(containerEl) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+  TOOLBOX_TOOLS.forEach(tool => {
+    const el = document.createElement('a');
+    el.className = 'pf-tool-item';
+    el.href = tool.href;
+
+    const icon = document.createElement('span');
+    icon.className = 'pf-tool-icon';
+    const img = document.createElement('img');
+    img.src = HOME_TOOL_ICON_IMG[tool.id];
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.loading = 'lazy';
+    icon.appendChild(img);
+    el.appendChild(icon);
+
+    const name = document.createElement('span');
+    name.className = 'pf-tool-name';
+    name.textContent = tool.name;
+    el.appendChild(name);
+
+    containerEl.appendChild(el);
+  });
+}
+
+function renderHomeLatestPreview(containerEl, data) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+  const allItemsById = new Map(data.items.map(item => [item.id, item]));
+  sortItemsByDateDesc(data.items).slice(0, 3).forEach(item => {
+    const category = getCategoryById(data.categories, item.categoryId);
+    containerEl.appendChild(createItemCard(item, category, getIdentity(), allItemsById));
+  });
+}
+
 function renderOverviewPage(data) {
   renderIdentityBar(document.getElementById('identity-bar'));
   renderHotGuides((window.LAW_GUIDE_DATA || { guides: [] }).guides, data.categories);
@@ -2380,6 +2483,9 @@ function renderOverviewPage(data) {
   renderScenarioNav(data.scenarios);
   renderBigGroupCards(data.bigGroups, document.getElementById('big-groups'));
   renderMythHighlights(document.getElementById('myth-highlights'), data.myths, data.categories);
+  renderHomeHotTopics(document.getElementById('pf-hot-topics'));
+  renderHomeToolRow(document.getElementById('pf-tool-row'));
+  renderHomeLatestPreview(document.getElementById('pf-updates-list'), data);
 
   const scenarioSearchInput = document.getElementById('scenario-search-input');
   const scenarioSearchResults = document.getElementById('scenario-search-results');
