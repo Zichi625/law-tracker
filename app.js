@@ -2466,16 +2466,6 @@ function renderHomeToolRow(containerEl) {
   });
 }
 
-function renderHomeLatestPreview(containerEl, data) {
-  if (!containerEl) return;
-  containerEl.innerHTML = '';
-  const allItemsById = new Map(data.items.map(item => [item.id, item]));
-  sortItemsByDateDesc(data.items).slice(0, 3).forEach(item => {
-    const category = getCategoryById(data.categories, item.categoryId);
-    containerEl.appendChild(createItemCard(item, category, getIdentity(), allItemsById));
-  });
-}
-
 function renderOverviewPage(data) {
   renderIdentityBar(document.getElementById('identity-bar'));
   renderHotGuides((window.LAW_GUIDE_DATA || { guides: [] }).guides, data.categories);
@@ -2485,7 +2475,6 @@ function renderOverviewPage(data) {
   renderMythHighlights(document.getElementById('myth-highlights'), data.myths, data.categories);
   renderHomeHotTopics(document.getElementById('pf-hot-topics'));
   renderHomeToolRow(document.getElementById('pf-tool-row'));
-  renderHomeLatestPreview(document.getElementById('pf-updates-list'), data);
 
   const scenarioSearchInput = document.getElementById('scenario-search-input');
   const scenarioSearchResults = document.getElementById('scenario-search-results');

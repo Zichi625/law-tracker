@@ -321,34 +321,26 @@
       <div id="big-groups" class="big-groups-grid"></div>
     </section>
 
-    <section class="pf-section pf-updates-section">
+    <section id="latest-updates" class="pf-section pf-updates-section">
       <div class="pf-section-head">
         <div class="pf-section-head-left">
           <span class="pf-section-bar" aria-hidden="true"></span>
-          <h2 class="pf-section-title">最新法規動態</h2>
+          <h2 class="pf-section-title">最新法規更新</h2>
           <span class="pf-section-desc">掌握勞動法規修正與生效資訊</span>
         </div>
-        <a class="pf-section-more" href="#latest-updates">查看更多 →</a>
       </div>
-      <div id="pf-updates-list" class="pf-updates-list"></div>
+      <label class="visually-hidden" for="search-input">搜尋法規卡片</label>
+      <input id="search-input" class="search-input search-input--keyword" type="search" placeholder="輸入關鍵字快速查詢，例如：資遣費、預告工資、試用期、加班費...">
+      <p id="search-result-count" class="search-result-count" aria-live="polite" hidden></p>
+      <div id="latest-filters" class="filters"></div>
+      <div id="latest-body" class="pf-updates-list"></div>
+      <p id="latest-empty-message" class="empty-message" hidden>目前暫無最新法規異動公告，請參考上方情境速查</p>
+      <div id="latest-pagination" class="pagination"></div>
     </section>
 
     <div class="pf-cta-row">
       <p>正在轉職或找工作？「多角人才（Multi Talent）」提供工程師與求職者一對一履歷健檢、技術職涯諮詢。</p>
       <a href="https://www.hexschool.com/multi-talent/" target="_blank" rel="noopener noreferrer">了解服務 →</a>
-    </div>
-
-    <div class="content-column">
-      <section id="latest-updates" class="section latest-section">
-        <h2 class="section-title">最新法規更新</h2>
-        <label class="visually-hidden" for="search-input">搜尋法規卡片</label>
-        <input id="search-input" class="search-input search-input--keyword" type="search" placeholder="輸入關鍵字快速查詢，例如：資遣費、預告工資、試用期、加班費...">
-        <p id="search-result-count" class="search-result-count" aria-live="polite" hidden></p>
-        <div id="latest-filters" class="filters"></div>
-        <div id="latest-body"></div>
-        <p id="latest-empty-message" class="empty-message" hidden>目前暫無最新法規異動公告，請參考上方情境速查</p>
-        <div id="latest-pagination" class="pagination"></div>
-      </section>
     </div>
 
     <footer id="about" class="site-footer">
