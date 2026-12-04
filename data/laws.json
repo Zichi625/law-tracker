@@ -4225,6 +4225,204 @@
           "label": "查看完整「特別休假」整理 →"
         }
       ]
+    },
+    {
+      "id": "myth-probation-salary-below-minimum",
+      "claim": "試用期薪資可以低於基本工資（甚至不給薪）？",
+      "explanation": "勞基法沒有「試用期」專章規定，但試用期仍完整適用勞基法，工資不得低於基本工資，雙方「合意」不給薪或打折到基本工資以下的約定一律無效。",
+      "lawRefs": "勞動基準法第21條、第22條",
+      "relatedCategoryId": "labor-contract-probation",
+      "relatedLabel": "查看完整「勞動契約與試用期規定」整理 →",
+      "topicCategory": "勞動契約與試用期",
+      "truthShort": "試用期工資仍不得低於基本工資，且須全額直接給付。",
+      "officialSourceUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=21",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "labor-contract-probation",
+          "label": "查看完整「勞動契約與試用期規定」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-resignation-letter-final",
+      "claim": "簽了「自願離職書」，資遣費就沒辦法再爭取？",
+      "explanation": "法院看的是簽署當時的真實情況，若雇主濫用優勢地位、不給合理審閱時間、甚至以不開立非自願離職證明書脅迫簽署，該同意書可能被認定無效；但員工事後要翻案，須自行舉證（如對話紀錄）。",
+      "lawRefs": "民法第71條；勞動基準法第11、16條",
+      "relatedCategoryId": "severance-pay",
+      "relatedLabel": "查看完整「資遣費」整理 →",
+      "topicCategory": "離職與資遣",
+      "truthShort": "簽署當下若有脅迫或資訊不對等，自願離職書仍可能被認定無效、仍可主張資遣費。",
+      "officialSourceUrl": "https://blog.104.com.tw/forced-to-sign-a-voluntary-resignation-letter-when-severance-is-paid-employers-abusing-economic-advantages-already-breaking-the-law/",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "severance-pay",
+          "label": "查看完整「資遣費」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-responsibility-system-exempt",
+      "claim": "「責任制」（勞基法84條之1）員工就不用加班費、不受工時保障？",
+      "explanation": "84條之1只排除「部分」工時與例假規定，前提是該職務經中央主管機關核定公告、勞雇雙方書面約定並經地方主管機關核備；即使適用，基本工資、加班費等規定仍須遵守，並非「做完才能下班、沒有加班費」。",
+      "lawRefs": "勞動基準法第84條之1",
+      "relatedCategoryId": "working-hours",
+      "relatedLabel": "查看完整「正常工時、延長工時上限與輪班間隔」整理 →",
+      "topicCategory": "工時與加班",
+      "truthShort": "責任制須經嚴格核定程序，且基本工資、加班費等規定仍然適用，不是完全不受保障。",
+      "officialSourceUrl": "https://www.mol.gov.tw/1607/1632/1640/15538/",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "working-hours",
+          "label": "查看完整「正常工時、延長工時上限與輪班間隔」整理 →"
+        },
+        {
+          "categoryId": "overtime-pay",
+          "label": "查看完整「加班費規定」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-overtime-base-excludes-bonus",
+      "claim": "加班費只能用「底薪」計算，獎金、津貼不用算進去？",
+      "explanation": "加班費計算基準是「平日每小時工資額」，依工資定義只要是因工作而經常性給付的獎金、津貼都要算入，雇主不能用「薪資總額已含加班費」的概括約定規避。",
+      "lawRefs": "勞動基準法第2條第3款（工資定義）、第24條",
+      "relatedCategoryId": "overtime-pay",
+      "relatedLabel": "查看完整「加班費規定」整理 →",
+      "topicCategory": "工時與加班",
+      "truthShort": "經常性發放的獎金、津貼都要算入加班費的基礎工資，不能只用底薪計算。",
+      "officialSourceUrl": "https://blog.104.com.tw/overtime-pay-calculation-standard",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "overtime-pay",
+          "label": "查看完整「加班費規定」整理 →"
+        },
+        {
+          "categoryId": "wage-definition",
+          "label": "查看完整「工資定義與工資明細」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-no-annual-leave-system",
+      "claim": "公司說「我們沒有特休制度」，就可以不給假、休假日期由公司決定？",
+      "explanation": "2016年底修法後，特休何時休改由「勞工自行排定」，雇主只有在「企業經營上有急迫需求」且經協商後才能調整，不能片面用「公司沒有特休制度」或統一排定為由拒絕。",
+      "lawRefs": "勞動基準法第38條第2項",
+      "relatedCategoryId": "annual-leave",
+      "relatedLabel": "查看完整「特別休假」整理 →",
+      "topicCategory": "請假與休假",
+      "truthShort": "特休是法定權利，休假日期原則上由勞工自己排定，公司不能片面統一排定或拒絕。",
+      "officialSourceUrl": "https://blog.104.com.tw/the-company-said-we-dont-have-any-special-leave/",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "annual-leave",
+          "label": "查看完整「特別休假」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-sexual-harassment-needs-complaint",
+      "claim": "沒有人正式申訴，雇主就不用處理職場性騷擾？",
+      "explanation": "性平法修法後，雇主只要「知悉」（即使被害人沒有申訴）就須主動採取立即有效的糾正及補救措施；只要是因執行職務所生，不限辦公室內（例如員工聚餐、尾牙）一樣適用。",
+      "lawRefs": "性別平等工作法第12條、第13條第2項",
+      "relatedCategoryId": "sexual-harassment",
+      "relatedLabel": "查看完整「性騷擾防治（性平三法）」整理 →",
+      "topicCategory": "性騷擾防治",
+      "truthShort": "雇主只要知道有性騷擾情事發生，不論有沒有正式申訴，都要主動處理。",
+      "officialSourceUrl": "https://blog.104.com.tw/?p=74425",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "sexual-harassment",
+          "label": "查看完整「性騷擾防治（性平三法）」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-parental-leave-equals-normal-leave",
+      "claim": "育嬰留職停薪等於一般請假，薪水福利都不受影響？",
+      "explanation": "育嬰留停是「留職」不是「請假」，雇主可以依法暫停該期間的部分權益福利（如全勤獎金），但留停期間可以向勞保局申請育嬰留職停薪津貼（原投保薪資6成＋政府補助2成）。",
+      "lawRefs": "性別工作平等法第16條；就業保險法",
+      "relatedCategoryId": "parental-leave",
+      "relatedLabel": "查看完整「育嬰留職停薪彈性化」整理 →",
+      "topicCategory": "育嬰留職停薪",
+      "truthShort": "育嬰留停是「留職」不是請假，公司可暫停部分福利，但可申請留停津貼。",
+      "officialSourceUrl": "https://www.mol.gov.tw/1607/1632/1633/87414/",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "parental-leave",
+          "label": "查看完整「育嬰留職停薪彈性化」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-no-labor-insurance-no-injury-benefit",
+      "claim": "沒有加勞保就不能申請職災補助？",
+      "explanation": "不論勞工有沒有加保勞保，發生職災都可以申請補助，只是沒加保的補助期間較短（最長3年，有加保最長5年）；上下班途中符合規定的事故也可能被認定為職業傷害。",
+      "lawRefs": "勞工職業災害保險及保護法",
+      "relatedCategoryId": "occupational-injury-insurance",
+      "relatedLabel": "查看完整「職業災害保險給付與補償」整理 →",
+      "topicCategory": "職業災害保險",
+      "truthShort": "沒加勞保一樣可以申請職災補助，只是補助年限比較短，不是完全沒有保障。",
+      "officialSourceUrl": "https://www.mol.gov.tw/1607/1632/2660/20755/",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "occupational-injury-insurance",
+          "label": "查看完整「職業災害保險給付與補償」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-noncompete-50-percent-always-valid",
+      "claim": "競業禁止補償金只要達到離職時月薪50%就一定有效？",
+      "explanation": "競業條款除了補償金額，還要同時符合「雇主有正當營業利益」「員工職務能接觸營業秘密」「限制期間、區域、對象合理」等要件，補償金是否合理須綜合評估限制範圍，並非達50%就當然有效。",
+      "lawRefs": "勞動基準法第9條之1；勞動基準法施行細則第7條之3",
+      "relatedCategoryId": "non-compete",
+      "relatedLabel": "查看完整「離職後競業禁止」整理 →",
+      "topicCategory": "競業禁止",
+      "truthShort": "補償金達到月薪50%不是唯一條件，還要看限制範圍等其他要件是否合理。",
+      "officialSourceUrl": "https://blog.104.com.tw/what-is-a-non-compete-clause",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "non-compete",
+          "label": "查看完整「離職後競業禁止」整理 →"
+        }
+      ]
+    },
+    {
+      "id": "myth-contract-says-contractor-not-employee",
+      "claim": "合約上寫「承攬」，就不是僱傭關係、不受勞基法保障？",
+      "explanation": "法院認定勞動關係看的是「實質從屬性」（人格、經濟、組織從屬性），不是合約名稱；只要工作者仍受公司指揮監督、考核、排班，即使合約寫承攬或用「接案」名義，仍可能被認定為僱傭關係、適用勞基法。",
+      "lawRefs": "勞動基準法第2條第6款；最高法院111年度台上字第2460號判決見解",
+      "relatedCategoryId": "contractor-classification",
+      "relatedLabel": "查看完整「雇傭關係與承攬關係的認定」整理 →",
+      "topicCategory": "承攬與僱傭認定",
+      "truthShort": "法院看的是實際工作情況，不是合約名稱；假承攬真僱傭一樣受勞基法保障。",
+      "officialSourceUrl": "https://blog.104.com.tw/what-is-the-difference-between-labor-relations/",
+      "lastVerifiedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "relatedCategoryIds": [
+        {
+          "categoryId": "contractor-classification",
+          "label": "查看完整「雇傭關係與承攬關係的認定」整理 →"
+        }
+      ]
     }
   ]
 }
