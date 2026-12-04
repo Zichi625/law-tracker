@@ -2,7 +2,7 @@
 // 法規常數集中寫在這裡，之後法規異動只需要改這個檔案。
 // 每個函式開頭註明法規依據與查證日期，公式本身非法條逐字規定的地方會特別註記。
 
-const CALCULATORS_LAST_VERIFIED = '2026-12-01';
+const CALCULATORS_LAST_VERIFIED = '2026-12-04';
 
 // ===== 特別休假（勞動基準法第38條、施行細則第24條、第24條之1） =====
 
@@ -65,6 +65,63 @@ function nextAnnualLeaveMilestone(hireDate, seniorityMonths) {
   };
 }
 
+// 曆年制（每年1/1-12/31）特休比例換算。
+// 官方條文（勞基法第38條）只規定「週年制」的天數級距表，沒有逐字規定曆年制跨年度比例換算公式；
+// 以下規則是拿 2026-12-04 這天，用 3 組不同年資情境直接在勞動部官方特休試算系統
+// （https://calcr2.mol.gov.tw/RestDays）實測比對推回來的，不是憑空假設：
+//   1. 若整個曆年度（1/1～12/31）年資級距都沒有跨過門檻，直接用該級距天數，不用按比例換算。
+//   2. 若年度中年資跨過門檻（天數增加），抓「跨過門檻那一天」落在這個曆年度第幾個月
+//      （月 + 當月已過天數/當月總天數，例如7/14＝第6個月整＋13/31個月），
+//      用這個比例把「門檻前天數」和「門檻後天數」混在一起：
+//      天數 = 門檻前天數 ×(比例) + 門檻後天數 ×(1-比例)
+//   3. 例外：若「門檻前天數」剛好是滿6個月未滿1年的3天──這是法條明定的一次性里程碑，
+//      不是逐年累積的年假天數，官方試算系統不會把這3天也打折，是整組3天照算，
+//      只有門檻「後」的天數才按比例：天數 = 3 + 門檻後天數 ×(1-比例)
+// 四捨五入到小數點後1位。這套規則用3組情境對過都準，但曆年制的組合情境很多，
+// 不能保證每一種少見的邊界狀況都跟官方試算系統分毫不差，重要情況仍建議以官方試算或公司人資認定為準。
+function monthsElapsedSinceYearStart(date) {
+  const year = date.getFullYear();
+  const monthIndex = date.getMonth();
+  const daysInThisMonth = new Date(year, monthIndex + 1, 0).getDate();
+  const dayFraction = (date.getDate() - 1) / daysInThisMonth;
+  return monthIndex + dayFraction;
+}
+
+function calculateCalendarYearAnnualLeave(hireDate, year) {
+  const jan1 = new Date(year, 0, 1);
+  const dec31 = new Date(year, 11, 31);
+  if (hireDate.getTime() >= jan1.getTime()) return null; // 到職日在當年度內，不滿一整年，不適用此換算
+
+  const monthsAtStart = fullMonthsElapsed(hireDate, jan1);
+  const monthsAtEnd = fullMonthsElapsed(hireDate, dec31);
+  const tierBefore = getStatutoryAnnualLeaveDays(monthsAtStart);
+  const tierAfter = getStatutoryAnnualLeaveDays(monthsAtEnd);
+
+  if (tierBefore === tierAfter) {
+    return { days: tierAfter, milestoneDate: null, priorTier: null, nextTier: null };
+  }
+
+  let milestoneMonths = monthsAtStart + 1;
+  while (getStatutoryAnnualLeaveDays(milestoneMonths) !== tierAfter && milestoneMonths <= monthsAtEnd) {
+    milestoneMonths++;
+  }
+  const priorTier = getStatutoryAnnualLeaveDays(milestoneMonths - 1);
+  const milestoneDate = addMonths(hireDate, milestoneMonths);
+  const elapsed = monthsElapsedSinceYearStart(milestoneDate);
+  const afterFraction = 1 - elapsed / 12;
+
+  const rawDays = priorTier === 3
+    ? 3 + tierAfter * afterFraction
+    : priorTier * (elapsed / 12) + tierAfter * afterFraction;
+
+  return {
+    days: Math.round(rawDays * 10) / 10,
+    milestoneDate,
+    priorTier,
+    nextTier: tierAfter
+  };
+}
+
 /**
  * 計算特別休假天數與未休工資試算。
  * @param {Object} input
@@ -97,12 +154,21 @@ function calculateAnnualLeave(input) {
   const seniorityRemainMonths = seniorityMonths % 12;
 
   // 離職結算或週年制：直接用到職日週年制計算當期法定天數。
-  // 曆年制僅供在職期間參考，本站採簡化換算，不逐年模擬換曆年度的比例細節。
-  const statutoryDays = getStatutoryAnnualLeaveDays(seniorityMonths);
+  let statutoryDays = getStatutoryAnnualLeaveDays(seniorityMonths);
 
   let calendarNote = null;
+  let calendarBreakdown = null;
   if (scheme === 'calendar' && !input.isResignation) {
-    calendarNote = '曆年制跨年度的比例換算規則，官方條文沒有逐字規定進位方式，本站僅以到職日週年制的天數表試算供參考；正式曆年制換算請以貴公司人資或官方資料為準。';
+    const yearResult = calculateCalendarYearAnnualLeave(hireDate, asOfDate.getFullYear());
+    if (yearResult) {
+      calendarBreakdown = yearResult;
+      statutoryDays = yearResult.days;
+      calendarNote = yearResult.milestoneDate
+        ? `曆年制試算：${asOfDate.getFullYear()}年度內你的年資會跨過門檻，從 ${yearResult.priorTier} 天調整到 ${yearResult.nextTier} 天，依跨過門檻那天在年度中的比例混合後，${asOfDate.getFullYear()}年度約可休 ${yearResult.days} 天。此換算邏輯是依官方特休試算系統（calcr2.mol.gov.tw/RestDays）實測結果推算，官方條文沒有逐字公式，數字可能與官方試算結果有約正負0.1天的誤差，重要情況建議以官方試算或貴公司人資認定為準。`
+        : `曆年制試算：你在${asOfDate.getFullYear()}年度全年都落在同一個年資級距，直接採用該級距天數，不需要按比例換算。`;
+    } else {
+      calendarNote = '到職日在試算年度之內（不滿一整年），曆年制比例換算情況較特殊，本站暫以到職日週年制的天數表試算供參考；正式曆年制換算請以貴公司人資或官方資料為準。';
+    }
   }
 
   const extra = Number(input.extraDays) || 0;
@@ -132,6 +198,7 @@ function calculateAnnualLeave(input) {
     nextMilestone: milestone,
     unpaidLeaveWage,
     calendarNote,
+    calendarBreakdown,
     resignationNote: '離職結算未休完的特休，不論平常公司採週年制或曆年制，官方規定都要改回到職日週年制重新計算應得天數，未休天數一律要折算工資發給，不能以工作規則規定逾期作廢。',
     sourceUrl: ANNUAL_LEAVE_SOURCE_URL,
     lastVerifiedAt: CALCULATORS_LAST_VERIFIED
@@ -370,6 +437,7 @@ if (typeof module !== 'undefined' && module.exports) {
     fullMonthsElapsed,
     getStatutoryAnnualLeaveDays,
     nextAnnualLeaveMilestone,
+    calculateCalendarYearAnnualLeave,
     calculateAnnualLeave,
     calculateSeverancePay,
     calculateOvertimePay
