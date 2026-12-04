@@ -1681,6 +1681,66 @@ header h1 {
   }
 }
 
+.privacy-policy {
+  margin-top: 10px;
+}
+
+.privacy-policy summary {
+  font-size: 12px;
+  color: #6b756f;
+  cursor: pointer;
+  user-select: none;
+}
+
+.privacy-policy summary:hover,
+.privacy-policy summary:focus-visible {
+  color: var(--brand-color);
+}
+
+.privacy-policy-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #DCE3DE;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #6b756f;
+}
+
+.privacy-policy-body h4 {
+  margin: 14px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4B544F;
+}
+
+.privacy-policy-body h4:first-of-type {
+  margin-top: 10px;
+}
+
+.privacy-policy-body p {
+  margin: 0 0 8px;
+}
+
+.privacy-policy-body ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.privacy-policy-body a {
+  color: var(--brand-color);
+  text-decoration: none;
+  border-bottom: 1px solid #C9D8C2;
+}
+
+.privacy-policy-body a:hover,
+.privacy-policy-body a:focus-visible {
+  border-bottom-color: var(--brand-color);
+}
+
+.privacy-policy-updated {
+  color: #9FAEA0;
+}
+
 /* ===== 2026-12 權益工具箱：試算工具共用版型 ===== */
 .tool-scope-note {
   background: #E6EDE2;
