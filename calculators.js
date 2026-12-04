@@ -8,10 +8,22 @@ const CALCULATORS_LAST_VERIFIED = '2026-12-01';
 
 const ANNUAL_LEAVE_SOURCE_URL = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38';
 
+// 依民法第121條：以到職日在第N個月之相當日為期間里程碑；
+// 若目標月份沒有相當日（例如1/31的6個月後，2月沒有31日），
+// 以該月之末日為期間末日，次日才是下一期間的起算日（與勞動部特休試算系統邏輯一致）。
+// 不可直接用 Date.setMonth 相加，天數會溢位到下下個月，算出來的里程碑日期會跟官方差好幾天。
 function addMonths(date, months) {
-  const d = new Date(date.getTime());
-  d.setMonth(d.getMonth() + months);
-  return d;
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const day = date.getDate();
+  const targetMonthIndex = month + months;
+  const targetYear = year + Math.floor(targetMonthIndex / 12);
+  const normalizedMonth = ((targetMonthIndex % 12) + 12) % 12;
+  const daysInTargetMonth = new Date(targetYear, normalizedMonth + 1, 0).getDate();
+  if (day <= daysInTargetMonth) {
+    return new Date(targetYear, normalizedMonth, day);
+  }
+  return new Date(targetYear, normalizedMonth, daysInTargetMonth + 1);
 }
 
 // 逐月往前找，找出到 asOfDate 為止已經滿幾個完整月 —— 用真實 Date 物件相加，
