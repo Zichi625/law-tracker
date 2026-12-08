@@ -2053,7 +2053,7 @@ function itemMatchesKeyword(item, category, keyword) {
 }
 
 const SITE_NAME = '職場勞基法情境速查';
-const SITE_URL = 'https://zichi625.github.io/law-tracker/';
+const SITE_URL = 'https://zichilab.com/';
 
 function copyTextToClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) {

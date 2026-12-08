@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = "https://zichi625.github.io/law-tracker"
+BASE_URL = "https://zichilab.com"
 TODAY = date.today().isoformat()
 
 with open(ROOT / "data" / "laws.json", encoding="utf-8") as f:
