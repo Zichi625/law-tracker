@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-03",
+  "lastRefreshedAt": "2026-12-08",
   "bigGroups": [
     {
       "id": "leave",
@@ -3398,7 +3398,7 @@
           "url": "https://www.mol.gov.tw/media/5l5n514a/年齡歧視態樣手冊-官網.pdf?mediaDL=true"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "policy",
       "hrImpact": "action",
@@ -3421,7 +3421,7 @@
       ],
       "appliesTo": "身心障礙勞工雇用",
       "penalty": "新台幣30萬元（就業服務法第65條，法定最低罰額，最高可達150萬元）",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "effective",
       "hrImpact": "fyi",
@@ -3446,7 +3446,7 @@
           "url": "https://n.yam.com/Article/20261119902179"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "passed",
       "hrImpact": "fyi",
@@ -3473,7 +3473,7 @@
           "url": "https://blog.104.com.tw/?p=264325"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "gazetted",
       "hrImpact": "fyi",
@@ -3498,7 +3498,7 @@
           "url": "https://n.yam.com/Article/20261119902179"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "passed",
       "hrImpact": "fyi",
@@ -3519,7 +3519,7 @@
           "url": "https://blog.104.com.tw/?p=259919"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "effective",
       "hrImpact": "fyi",
@@ -3540,7 +3540,7 @@
           "url": "https://www.mol.gov.tw/1607/1632/2660/100011/post"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "effective",
       "hrImpact": "fyi",
@@ -3563,7 +3563,7 @@
           "url": "https://www.mol.gov.tw/1607/1632/1633/101409/post"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "gazetted",
       "hrImpact": "fyi",
@@ -3587,7 +3587,7 @@
           "url": "https://www.mol.gov.tw/1607/1632/1633/101409/post"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "gazetted",
       "hrImpact": "fyi",
@@ -3614,12 +3614,120 @@
         }
       ],
       "appliesTo": "就業保險加保勞工、非自願離職者、65歲以上在職未領老年給付者、育兒留停勞工",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-03",
       "statusDetail": "passed",
       "hrImpact": "fyi",
       "summaryShort": "就保法三讀修正：失業給付等待期縮短至7天、取消65歲加保上限，但尚待總統公布與行政院訂定施行日期，目前還沒生效。",
       "followUp": "需追蹤總統公布日期及行政院訂定之正式施行日，確認是否如媒體預估於2027年1月1日上路。"
+    },
+    {
+      "id": "parental-leave-2026-12-04-1",
+      "status": "draft",
+      "categoryId": "parental-leave",
+      "title": "育嬰留停／育兒假配套子法預告：津貼延長9個月限定7種特殊情形、投保薪資上限調高至50,600元",
+      "date": "2026-12-04",
+      "summary": "勞動部12月3日預告《育嬰留職停薪實施辦法》等6項配套子法修正草案，具體訂出11月三讀通過的育兒留停新制怎麼執行：辦法名稱改為《育兒留職停薪及育兒假實施辦法》；育兒假以子女滿3歲前30日為限，未請畢的日數可以留到子女滿9歲前續請；30日以上未滿6個月的育兒留停，申請次數放寬為4次；育兒留停津貼延長（6+3）僅限單親撫養、家暴取得保護令等特殊事由，且須配偶一方確實無法共同撫育子女；就業保險投保薪資上限調高為50,600元。子法預定配合母法於2027年1月1日施行，目前仍是預告階段，尚未正式發布。",
+      "employerNotes": "子法仍在預告階段，正式生效內容仍可能微調，但企業可以先依此方向準備2027年起的育兒留停／育兒假申請流程與投保作業，尤其育兒假雖是「假」不是留職停薪，年資要照計不能打折。",
+      "employeeNotes": "育兒留停津貼延長到9個月不是人人都有，必須符合單親撫養、經法院核發保護令等特殊事由，且配偶那一方已經實際領滿6個月津貼才符合資格，申請前建議先確認自己是否屬於這幾種情形。",
+      "sources": [
+        {
+          "label": "勞動部新聞稿",
+          "url": "https://www.mol.gov.tw/1607/1632/1633/102456/"
+        },
+        {
+          "label": "自由時報：產假流產假均延長 60日育兒假怎麼請?勞動部子法預告明年上路",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663279"
+        }
+      ],
+      "isNew": true,
+      "addedAt": "2026-12-08",
+      "statusDetail": "prenotice",
+      "hrImpact": "watch",
+      "summaryShort": "勞動部12/3預告育兒留停／育兒假配套子法：津貼延長9個月限7種特殊情形才適用、投保薪資上限調高至50,600元，預定2027/1/1同步施行，仍為草案階段。",
+      "relatedIds": [
+        "parental-leave-2026-11-13-1",
+        "parental-leave-2026-11-19-1",
+        "parental-leave-2026-11-17-1"
+      ]
+    },
+    {
+      "id": "maternity-leave-2026-12-04-1",
+      "status": "draft",
+      "categoryId": "maternity-leave",
+      "title": "產假／陪產假配套子法預告：陪產假可用期限拉長為生產或流產前後合計60日",
+      "date": "2026-12-04",
+      "summary": "勞動部12月3日預告《性別平等工作法施行細則》修正草案，訂出11月三讀通過的產假14週、陪產及陪產檢假14日等新制的實際申請規則：陪產之請假範圍擴大到配偶流產前後，且請假期限放寬為生產或流產當日及前後合計60日內都可以申請；產假第9週到第14週若要提前銷假復工，要在復職日前10天提出申請，且一旦銷假就不能再請未休畢的產檢假或剩餘產假；受僱者參加孕產課程也可以用產檢假、陪產檢及陪產假申請。子法預定配合母法於2027年1月1日施行，目前仍是預告階段。",
+      "employerNotes": "子法仍在預告階段，正式生效內容仍可能微調；但員工若申請提前銷假復工，雇主要留意須在復職日前10天收到預告申請，且同意銷假後員工就不能再回頭請剩餘產假或產檢假。",
+      "employeeNotes": "陪產（檢）假的請假期限放寬了，配偶生產或流產前後合計60天內都可以申請，不是只能在生產當天前後幾天內使用；想提前結束產假回去上班，要注意一旦銷假復工，沒請完的產檢假和產假就不能再請了。",
+      "sources": [
+        {
+          "label": "勞動部新聞稿",
+          "url": "https://www.mol.gov.tw/1607/1632/1633/102456/"
+        },
+        {
+          "label": "自由時報：產假流產假均延長 60日育兒假怎麼請?勞動部子法預告明年上路",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663279"
+        }
+      ],
+      "isNew": true,
+      "addedAt": "2026-12-08",
+      "statusDetail": "prenotice",
+      "hrImpact": "watch",
+      "summaryShort": "勞動部12/3預告產假／陪產假配套子法：陪產假可用期限拉長到生產或流產前後合計60天，預定2027/1/1與母法同步上路，細節仍待正式公告。",
+      "relatedIds": [
+        "maternity-leave-2026-11-13-1",
+        "maternity-leave-2026-11-19-1"
+      ]
+    },
+    {
+      "id": "elderly-nhi-premium-subsidy-taitung-1",
+      "status": "effective",
+      "categoryId": "elderly-nhi-premium-subsidy",
+      "title": "台東縣70歲以上老人健保費補助上路，縣府代繳免申請",
+      "date": "2026-01-01",
+      "summary": "台東縣政府「70歲以上老人全民健康保險自付保險費實施計畫」自2026年1月1日起全面實施，由縣府全額代繳符合資格長者的健保費自付額。",
+      "employerNotes": "本補助與企業勞健保投保作業無直接關聯，雇主無需額外作業；若員工或眷屬為台東縣設籍長者，可告知其免申請即可受惠。",
+      "employeeNotes": "設籍台東縣滿一年、年滿70歲以上、一年內在國內實際居住合計滿183天者，不需自行申請，縣府會主動造冊並送健保署註記減免身分；若投保單位先預收或代扣保費，待資格確認後可主動向投保單位洽詢辦理退費。",
+      "effectiveAt": "2026-01-01",
+      "sources": [
+        {
+          "label": "NOWnews：2026健保補助近萬元！3縣市免繳資格一次看",
+          "url": "https://www.nownews.com/news/6835054"
+        }
+      ],
+      "appliesTo": "設籍台東縣滿一年、年滿70歲以上、一年內在國內實際居住合計滿183天者",
+      "isNew": true,
+      "addedAt": "2026-12-08",
+      "statusDetail": "policy",
+      "hrImpact": "fyi",
+      "summaryShort": "台東縣70歲以上長者健保費自付額已由縣府全額代繳、免申請，自2026年1月1日起實施。"
+    },
+    {
+      "id": "occupational-injury-insurance-2026-08-18-1",
+      "status": "announced",
+      "categoryId": "occupational-injury-insurance",
+      "title": "勞資爭議法律及生活費用扶助辦法修正：職災勞工訴訟扶助擴大至刑事審判程序",
+      "date": "2026-08-18",
+      "summary": "勞動部修正「勞資爭議法律及生活費用扶助辦法」，自2027年1月1日起，職災勞工及家屬可取得的律師代理與必要費用扶助範圍，擴大到刑事偵查到審判程序全程（過去只到民事求償）；另外簡化生活費用扶助撥款作業流程，這部分自2026年8月18日公告當天就已上路。",
+      "employerNotes": "這次修法擴大的是勞工可申請的法律扶助範圍，不直接增加雇主法定義務，但要留意：職災案件進入刑事程序時，勞工一方會有律師全程協助蒐證、釐清事故經過，相關事證也可能成為日後民事求償的依據。",
+      "employeeNotes": "職災勞工及家屬自2027年1月1日起，從刑事偵查階段到審判程序終結都能申請法扶律師代理，不用等到民事階段；生活費用扶助的撥款流程已於2026年8月18日起簡化、變快。需要協助可撥法扶基金會412-8518或勞動部02-89956866。",
+      "announcedAt": "2026-08-18",
+      "effectiveAt": "2027-01-01",
+      "sources": [
+        {
+          "label": "勞動部新聞稿",
+          "url": "https://www.mol.gov.tw/1607/1632/1633/96643/"
+        }
+      ],
+      "isNew": true,
+      "addedAt": "2026-12-08",
+      "statusDetail": "gazetted",
+      "hrImpact": "watch",
+      "summaryShort": "職災勞工訴訟扶助2027年1月起擴大到刑事審判程序，雇主暫不需行動，但職災案件未來可能面臨更完整的司法蒐證。",
+      "relatedIds": [
+        "occupational-injury-insurance-2026-01-01-2"
+      ]
     }
   ],
   "scenarios": [
