@@ -13,19 +13,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>職場勞基法情境速查 - 資遣費試算</title>
-  <meta name="description" content="勞退新制資遣費試算，依年資與月平均工資計算，附平均工資白話說明與相關離職權益提醒。">
+  <meta name="description" content="資遣費試算，支援勞退新制、舊制、新舊制混合，依年資與月平均工資計算，附平均工資白話說明與相關離職權益提醒。">
   <link rel="canonical" href="https://zichilab.com/tools-severance">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="職場勞基法情境速查">
   <meta property="og:title" content="職場勞基法情境速查 - 資遣費試算">
-  <meta property="og:description" content="勞退新制資遣費試算，依年資與月平均工資計算，附平均工資白話說明與相關離職權益提醒。">
+  <meta property="og:description" content="資遣費試算，支援勞退新制、舊制、新舊制混合，依年資與月平均工資計算，附平均工資白話說明與相關離職權益提醒。">
   <meta property="og:url" content="https://zichilab.com/tools-severance">
   <meta property="og:image" content="https://zichilab.com/images/hero-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="600">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="職場勞基法情境速查 - 資遣費試算">
-  <meta name="twitter:description" content="勞退新制資遣費試算，依年資與月平均工資計算，附平均工資白話說明與相關離職權益提醒。">
+  <meta name="twitter:description" content="資遣費試算，支援勞退新制、舊制、新舊制混合，依年資與月平均工資計算，附平均工資白話說明與相關離職權益提醒。">
   <meta name="twitter:image" content="https://zichilab.com/images/hero-banner.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -39,12 +39,12 @@
         <a href="tools.html">權益工具箱</a>
       </nav>
       <h1>資遣費試算</h1>
-      <p class="group-description">依年資與月平均工資，試算勞退新制資遣費</p>
+      <p class="group-description">依年資與月平均工資，試算舊制／新制／新舊制混合資遣費</p>
     </header>
 
     <div class="content-column">
       <section class="tool-scope-note">
-        <strong>適用條件：</strong>本工具只支援「勞退新制」資遣費試算（到職日須在2005年7月1日之後）。舊制、新舊制混合年資計算較複雜，本站尚未支援。試算結果僅供參考，<strong>不代表雇主終止契約一定合法或違法</strong>，實際是否該給資遣費，要看終止契約的事由是否符合法定要件。
+        <strong>適用條件：</strong>本工具支援「勞退新制」「舊制」「新舊制混合」三種資遣費試算。試算結果僅供參考，<strong>不代表雇主終止契約一定合法或違法</strong>，實際是否該給資遣費，要看終止契約的事由是否符合法定要件；精確金額仍建議以官方試算系統或貴公司人資核算為準。
       </section>
 
       <div class="tool-layout">
@@ -66,6 +66,11 @@
                 <option value="old">舊制</option>
                 <option value="mixed">新舊制混合</option>
               </select>
+            </label>
+            <label class="tool-field" id="sv-conversion-field" hidden>
+              轉換新制日期
+              <input type="date" id="sv-conversion-date">
+              <span class="tool-field-hint">到職日在2005年7月1日之前、後來簽署同意轉換新制的日期</span>
             </label>
             <label class="tool-field">
               勞動契約終止事由
@@ -104,7 +109,7 @@
 
       <p class="tool-field-hint">最後法規查證日期：<span id="sv-verified-date"></span></p>
 
-      <p class="disclaimer">本試算結果依勞工退休金條例第12條（勞退新制）試算，僅供參考，不構成正式法律意見；是否符合資遣要件、實際應給付金額，請以勞動部最新公告及個案事實為準。發現試算邏輯有誤，歡迎透過下方「維護單位」官方網站與我們聯繫。</p>
+      <p class="disclaimer">本試算結果依勞動基準法第17條（舊制）、勞工退休金條例第12條（新制）試算，僅供參考，不構成正式法律意見；是否符合資遣要件、實際應給付金額，請以勞動部最新公告及個案事實為準。發現試算邏輯有誤，歡迎透過下方「維護單位」官方網站與我們聯繫。</p>
     </div>
 
     <footer class="site-footer">

@@ -563,7 +563,7 @@ function renderAnnualLeaveResult(container, r) {
 function renderSeveranceToolPage() {
   updatePageMeta(
     '資遣費試算｜職場勞基法情境速查',
-    '依到職日期、契約終止日期與月平均工資，試算勞退新制資遣費，並說明平均工資的官方計算方式與相關離職權益。'
+    '依到職日期、契約終止日期與月平均工資，試算勞退新制／舊制／新舊制混合資遣費，並說明平均工資的官方計算方式與相關離職權益。'
   );
 
   const verifiedDateEl = document.getElementById('sv-verified-date');
@@ -571,7 +571,18 @@ function renderSeveranceToolPage() {
 
   const form = document.getElementById('severance-form');
   const resultPanel = document.getElementById('sv-result');
+  const schemeSelect = document.getElementById('sv-scheme');
+  const conversionField = document.getElementById('sv-conversion-field');
   if (!form || !resultPanel) return;
+
+  const toggleConversionField = () => {
+    if (!schemeSelect || !conversionField) return;
+    conversionField.hidden = schemeSelect.value !== 'mixed';
+  };
+  if (schemeSelect) {
+    schemeSelect.addEventListener('change', toggleConversionField);
+    toggleConversionField();
+  }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -579,12 +590,16 @@ function renderSeveranceToolPage() {
     const terminationDateValue = document.getElementById('sv-termination-date').value;
     if (!hireDateValue || !terminationDateValue) return;
 
+    const scheme = document.getElementById('sv-scheme').value;
+    const conversionDateValue = document.getElementById('sv-conversion-date').value;
+
     let result;
     try {
       result = calculateSeverancePay({
         hireDate: hireDateValue,
         terminationDate: terminationDateValue,
-        pensionScheme: document.getElementById('sv-scheme').value,
+        pensionScheme: scheme,
+        conversionDate: scheme === 'mixed' ? conversionDateValue : undefined,
         terminationReason: document.getElementById('sv-reason').value,
         averageMonthlyWage: document.getElementById('sv-avg-wage').value
       });
@@ -596,6 +611,10 @@ function renderSeveranceToolPage() {
 
     renderSeveranceResult(resultPanel, result);
   });
+}
+
+function formatTenureSegment(segment) {
+  return `${segment.wholeYears} 年 ${segment.remainderMonths} 個月 ${segment.remainderDays} 天`;
 }
 
 function renderSeveranceResult(container, r) {
@@ -624,20 +643,23 @@ function renderSeveranceResult(container, r) {
   figure.className = 'tool-result-figure';
   figure.innerHTML = `約 ${r.severancePay.toLocaleString('zh-TW')} 元<span>預估資遣費金額</span>`;
   summary.appendChild(figure);
-  const sub = document.createElement('p');
-  sub.className = 'tool-result-sub';
-  sub.textContent = `年資 ${r.wholeYears} 年 ${r.remainderMonths} 個月 ${r.remainderDays} 天，資遣費基數 ${r.severanceMonths.toFixed(4)} 個月`;
-  summary.appendChild(sub);
   container.appendChild(summary);
 
   const detail = document.createElement('div');
   detail.className = 'tool-result-detail';
-  [
-    ['月平均工資', `${r.averageMonthlyWage.toLocaleString('zh-TW')} 元`],
-    ['年資換算（年）', r.yearEquivalent.toFixed(4)],
-    ['資遣費基數（月）', r.severanceMonths.toFixed(4)],
-    ['預估資遣費', `${r.severancePay.toLocaleString('zh-TW')} 元`]
-  ].forEach(([label, value]) => {
+  const rows = [['月平均工資', `${r.averageMonthlyWage.toLocaleString('zh-TW')} 元`]];
+  if (r.oldSegment) {
+    rows.push(['舊制年資', formatTenureSegment(r.oldSegment)]);
+    rows.push(['舊制資遣費基數（月）', r.oldMonths.toFixed(4)]);
+    rows.push(['舊制資遣費', `${r.oldPay.toLocaleString('zh-TW')} 元`]);
+  }
+  if (r.newSegment) {
+    rows.push(['新制年資', formatTenureSegment(r.newSegment)]);
+    rows.push(['新制資遣費基數（月）', r.newMonths.toFixed(4)]);
+    rows.push(['新制資遣費', `${r.newPay.toLocaleString('zh-TW')} 元`]);
+  }
+  rows.push(['預估資遣費合計', `${r.severancePay.toLocaleString('zh-TW')} 元`]);
+  rows.forEach(([label, value]) => {
     const row = document.createElement('p');
     row.className = 'tool-result-row';
     row.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
@@ -648,7 +670,7 @@ function renderSeveranceResult(container, r) {
   if (r.isCapped) {
     const capNote = document.createElement('p');
     capNote.className = 'tool-result-note';
-    capNote.textContent = '你的年資換算已超過12年，資遣費基數依法封頂在6個月，不會再往上增加。';
+    capNote.textContent = '新制年資換算已超過12年，新制部分的資遣費基數依法封頂在6個月，不會再往上增加。';
     container.appendChild(capNote);
   }
 

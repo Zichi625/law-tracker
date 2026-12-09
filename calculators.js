@@ -2,7 +2,7 @@
 // 法規常數集中寫在這裡，之後法規異動只需要改這個檔案。
 // 每個函式開頭註明法規依據與查證日期，公式本身非法條逐字規定的地方會特別註記。
 
-const CALCULATORS_LAST_VERIFIED = '2026-12-04';
+const CALCULATORS_LAST_VERIFIED = '2026-12-09';
 
 // ===== 特別休假（勞動基準法第38條、施行細則第24條、第24條之1） =====
 
@@ -205,22 +205,73 @@ function calculateAnnualLeave(input) {
   };
 }
 
-// ===== 資遣費（勞工退休金條例第12條，僅支援勞退新制） =====
+// ===== 資遣費（勞基法第17條舊制／勞工退休金條例第12條新制／新舊制混合） =====
 // 平均工資（勞基法第2條第4款）本站採直接輸入「月平均工資」，不在這裡重新計算，
 // 介面上會另外說明官方公式，避免把當月本薪誤當平均工資輸入。
+// 本站不處理「適用勞基法前」的年資（各行業適用勞基法的日期不同，官方試算系統有行業別
+// 選單處理這段；本站簡化為假設到職日已在事業單位適用勞基法之後）。
 
 const SEVERANCE_SOURCE_URL = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030020&flno=12';
 const SEVERANCE_OFFICIAL_CALCULATOR_URL = 'https://calcr2.mol.gov.tw/SeverancePay';
 const NEW_SCHEME_START_DATE = '2005-07-01';
 const SEVERANCE_NOT_ELIGIBLE_REASONS = ['employer-12', 'voluntary'];
 
+// 以下舊制／新制／新舊制混合的計算規則，不是法規逐字公式，是拿 2026-12-09 這天，
+// 用多組年資情境直接在勞動部官方資遣費試算系統（https://calcr2.mol.gov.tw/SeverancePay）
+// 實測比對推回來的：
+//   1.「勞動契約終止日：指勞動契約起迄期間之末日」——官方試算把終止日當天也算進年資，
+//      所以計算到「終止日」為止的年資時，要先把終止日往後多算1天（視為隔天才真正離開），
+//      再去算滿幾個月、剩幾天。但新舊制混合情境中的「轉換新制日期」只是會計上的切割點，
+//      不是契約終止，所以切割舊制／新制年資時不用多這1天。
+//   2. 新制（勞工退休金條例第12條）：每滿1年發1/2個月，剩餘月數+天數/30 併入年資比例，
+//      最高封頂6個月；最後金額「無條件進位到元」（不是四捨五入）。
+//   3. 舊制（勞基法第17條）：每滿1年發1個月，剩餘不滿1個月的天數「一律當作1個月」
+//      （未滿1個月以1個月計），不封頂；最後金額同樣無條件進位到元。
+//   4. 新舊制混合：以轉換新制日期切成兩段，各自依上面規則試算後加總。
+// 這套規則用多組情境對過都準，但不保證每一種少見邊界狀況都跟官方試算系統分毫不差，
+// 重要情況仍建議以官方試算或公司人資認定為準。
+
+function addDays(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+// 算出 startDate 到 endDate 之間滿幾年、剩幾個月、剩幾天。
+// inclusiveEnd：endDate 是否要視為「當天也算在職」（契約真正的終止日用 true，
+// 新舊制混合的轉換日只是切割點，不是終止日，用 false）。
+function computeTenureSegment(startDate, endDate, options) {
+  const effectiveEnd = options && options.inclusiveEnd ? addDays(endDate, 1) : endDate;
+  const wholeMonths = fullMonthsElapsed(startDate, effectiveEnd);
+  const monthsAnniversary = addMonths(startDate, wholeMonths);
+  const remainderDays = Math.round((effectiveEnd.getTime() - monthsAnniversary.getTime()) / 86400000);
+  return {
+    wholeYears: Math.floor(wholeMonths / 12),
+    remainderMonths: wholeMonths % 12,
+    remainderDays
+  };
+}
+
+// 舊制（勞基法第17條）：剩餘天數只要大於0天，就當作多1個月，不封頂。
+function oldSchemeSeveranceMonths(segment) {
+  const effectiveRemainderMonths = segment.remainderDays > 0
+    ? segment.remainderMonths + 1
+    : segment.remainderMonths;
+  return segment.wholeYears + effectiveRemainderMonths / 12;
+}
+
+// 新制（勞工退休金條例第12條）：剩餘天數併入比例，未封頂前的原始月數（封頂另外處理）。
+function newSchemeRawMonths(segment) {
+  const yearEquivalent = segment.wholeYears + (segment.remainderMonths + segment.remainderDays / 30) / 12;
+  return yearEquivalent * 0.5;
+}
+
 /**
- * 計算勞退新制資遣費（僅支援到職日在2005年7月1日（含）之後的新制年資）。
+ * 計算資遣費（支援勞退新制、舊制、新舊制混合）。
  * @param {Object} input
  * @param {string|Date} input.hireDate 到職日期
  * @param {string|Date} input.terminationDate 勞動契約終止日期
  * @param {string} [input.terminationReason] 終止事由：employer-11／employee-14／employer-12／voluntary／other
- * @param {string} [input.pensionScheme] 'new'（預設，僅支援此項）／'old'／'mixed'
+ * @param {string} [input.pensionScheme] 'new'（預設）／'old'／'mixed'
+ * @param {string|Date} [input.conversionDate] 轉換新制日期（pensionScheme 為 'mixed' 時必填）
  * @param {number} input.averageMonthlyWage 月平均工資
  */
 function calculateSeverancePay(input) {
@@ -240,24 +291,6 @@ function calculateSeverancePay(input) {
   const reason = input.terminationReason || 'other';
   const scheme = input.pensionScheme || 'new';
 
-  if (scheme !== 'new') {
-    return {
-      supported: false,
-      reasonCode: 'scheme',
-      note: '本站目前只支援勞退新制的資遣費試算。舊制或新舊制混合年資的計算方式較複雜，請改用勞動部官方試算系統。',
-      officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL
-    };
-  }
-
-  if (hireDate.getTime() < new Date(NEW_SCHEME_START_DATE).getTime()) {
-    return {
-      supported: false,
-      reasonCode: 'pre-2005',
-      note: '到職日期早於2005年7月1日（勞退新制上路日），代表你同時有新舊制年資，計算方式較複雜，本站尚未支援，請改用勞動部官方試算系統。',
-      officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL
-    };
-  }
-
   if (SEVERANCE_NOT_ELIGIBLE_REASONS.includes(reason)) {
     return {
       supported: false,
@@ -274,28 +307,69 @@ function calculateSeverancePay(input) {
     throw new Error('請輸入月平均工資');
   }
 
-  const wholeMonths = fullMonthsElapsed(hireDate, terminationDate);
-  const monthsAnniversary = addMonths(hireDate, wholeMonths);
-  const remainderDays = Math.round((terminationDate.getTime() - monthsAnniversary.getTime()) / 86400000);
-  const wholeYears = Math.floor(wholeMonths / 12);
-  const remainderMonths = wholeMonths % 12;
+  const newSchemeStart = new Date(NEW_SCHEME_START_DATE);
 
-  // 畸零年資換算：官方範例採「月數 + 日數/30」併入年資比例，詳見查證報告。
-  const yearEquivalent = wholeYears + (remainderMonths + remainderDays / 30) / 12;
-  const rawSeveranceMonths = yearEquivalent * 0.5;
-  const severanceMonths = Math.min(rawSeveranceMonths, 6);
-  const severancePay = Math.round(avgWage * severanceMonths);
+  let oldSegment = null;
+  let newSegment = null;
+  let oldMonths = 0;
+  let newMonths = 0;
+  let newIsCapped = false;
+
+  if (scheme === 'old') {
+    oldSegment = computeTenureSegment(hireDate, terminationDate, { inclusiveEnd: true });
+    oldMonths = oldSchemeSeveranceMonths(oldSegment);
+  } else if (scheme === 'mixed') {
+    if (!input.conversionDate) {
+      throw new Error('請輸入轉換新制日期');
+    }
+    const conversionDate = new Date(input.conversionDate);
+    if (Number.isNaN(conversionDate.getTime())) {
+      throw new Error('轉換新制日期格式不正確');
+    }
+    if (conversionDate.getTime() < newSchemeStart.getTime()) {
+      throw new Error('轉換新制日期不能早於2005年7月1日（勞退新制上路日）');
+    }
+    if (conversionDate.getTime() <= hireDate.getTime() || conversionDate.getTime() > terminationDate.getTime()) {
+      throw new Error('轉換新制日期必須在到職日期之後、勞動契約終止日期（含）之前');
+    }
+    oldSegment = computeTenureSegment(hireDate, conversionDate, { inclusiveEnd: false });
+    oldMonths = oldSchemeSeveranceMonths(oldSegment);
+    newSegment = computeTenureSegment(conversionDate, terminationDate, { inclusiveEnd: true });
+    const rawNewMonths = newSchemeRawMonths(newSegment);
+    newMonths = Math.min(rawNewMonths, 6);
+    newIsCapped = rawNewMonths > 6;
+  } else {
+    if (hireDate.getTime() < newSchemeStart.getTime()) {
+      return {
+        supported: false,
+        reasonCode: 'pre-2005',
+        note: '到職日期早於2005年7月1日（勞退新制上路日），代表你同時有新舊制年資，請改選「新舊制混合」並填寫轉換新制日期。',
+        officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL
+      };
+    }
+    newSegment = computeTenureSegment(hireDate, terminationDate, { inclusiveEnd: true });
+    const rawNewMonths = newSchemeRawMonths(newSegment);
+    newMonths = Math.min(rawNewMonths, 6);
+    newIsCapped = rawNewMonths > 6;
+  }
+
+  // 官方試算結果一律無條件進位到元（不是四捨五入）。
+  const oldPay = oldMonths > 0 ? Math.ceil(avgWage * oldMonths) : 0;
+  const newPay = newMonths > 0 ? Math.ceil(avgWage * newMonths) : 0;
+  const severancePay = oldPay + newPay;
 
   return {
     supported: true,
+    scheme,
     reason,
-    wholeYears,
-    remainderMonths,
-    remainderDays,
-    yearEquivalent,
-    severanceMonths,
-    isCapped: rawSeveranceMonths > 6,
     averageMonthlyWage: avgWage,
+    oldSegment,
+    newSegment,
+    oldMonths,
+    newMonths,
+    oldPay,
+    newPay,
+    isCapped: newIsCapped,
     severancePay,
     sourceUrl: SEVERANCE_SOURCE_URL,
     officialUrl: SEVERANCE_OFFICIAL_CALCULATOR_URL,
@@ -439,6 +513,9 @@ if (typeof module !== 'undefined' && module.exports) {
     nextAnnualLeaveMilestone,
     calculateCalendarYearAnnualLeave,
     calculateAnnualLeave,
+    computeTenureSegment,
+    oldSchemeSeveranceMonths,
+    newSchemeRawMonths,
     calculateSeverancePay,
     calculateOvertimePay
   };
