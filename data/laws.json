@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-08",
+  "lastRefreshedAt": "2026-12-14",
   "bigGroups": [
     {
       "id": "leave",
@@ -3621,9 +3621,9 @@
       "categoryId": "involuntary-resignation",
       "title": "立法院三讀通過《就業保險法》修正：失業給付等待期縮短為7天、取消65歲加保上限",
       "date": "2026-11-13",
-      "summary": "立法院於2026年11月13日三讀通過《就業保險法》部分條文修正（與《性別平等工作法》修正案併案通過），內容包括：失業給付等待期由14天縮短為7天；取消65歲投保年齡上限，讓尚未領取老年給付的高齡在職勞工可繼續加保並有機會請領失業給付；提早就業獎助津貼由未領失業給付金額的50%提高為60%；育兒留職停薪津貼「6+3」制（雙親各領滿6個月後可再各加領3個月，最長共18個月）；投保薪資分級表上限將與勞保脫鉤調整；違規投保單位經裁罰將被公布名稱。法律經總統公布後，確切施行日期由行政院另定，媒體預估為2027年1月1日，但官方尚未正式確認。",
-      "employerNotes": "子法與行政院施行日期公告前，目前無需立即變更作業；待正式施行後，須留意失業給付等待期縮短對非自願離職員工請領時程的影響，以及65歲以上仍在職勞工的投保作業（取消加保年齡上限後，65歲以上勞工仍可能須繼續加保就業保險）。也要留意違規投保單位資訊公開的新規定，加強投保合規。",
-      "employeeNotes": "若日後非自願離職，等待期將縮短為7天，可更快領到失業給付；65歲以上仍在職且未領老年給付者，將可繼續參加就業保險、未來也有機會請領失業給付；提早找到工作者的獎助津貼比例提高。目前仍待正式公布施行日期，尚未生效，暫不能依新制申請。",
+      "summary": "立法院於2026年11月13日三讀通過《就業保險法》部分條文修正（與《性別平等工作法》修正案併案通過），內容包括：失業給付等待期由14天縮短為7天；取消65歲投保年齡上限，讓尚未領取老年給付的高齡在職勞工可繼續加保並有機會請領失業給付；提早就業獎助津貼由未領失業給付金額的50%提高為60%；育兒留職停薪津貼「6+3」制；投保薪資分級表上限將與勞保脫鉤調整；違規投保單位經裁罰將被公布名稱。總統已於2026年12月2日以華總一義字第11500119071號令正式公布修正（修正第3~5、10~12、17、18、19-2、20、25、34條，增訂第9-1、19-3、32-1、38-1條），但施行日期仍由行政院另定，目前尚未確定、也還沒生效，媒體預估為2027年1月1日，待行政院正式公告為準。",
+      "employerNotes": "法規已正式公布，但施行日期仍待行政院公告，目前無需立即變更作業；待正式施行日公布後，須留意失業給付等待期縮短對非自願離職員工請領時程的影響，以及65歲以上仍在職勞工的投保作業（取消加保年齡上限後，65歲以上勞工仍可能須繼續加保就業保險）。也要留意違規投保單位資訊公開的新規定，加強投保合規。",
+      "employeeNotes": "法規已正式公布，但尚未生效，暫不能依新制申請。待行政院公告施行日期後，非自願離職等待期將縮短為7天，可更快領到失業給付；65歲以上仍在職且未領老年給付者，將可繼續參加就業保險、未來也有機會請領失業給付；提早找到工作者的獎助津貼比例提高。",
       "sources": [
         {
           "label": "勞動部新聞稿：立法院三讀通過《性別平等工作法》與《就業保險法》修正案",
@@ -3632,15 +3632,20 @@
         {
           "label": "自由時報：打破65歲限制！就保法三讀取消加保年齡上限 失業、育兒津貼都有份",
           "url": "https://ec.ltn.com.tw/article/breakingnews/5639976"
+        },
+        {
+          "label": "全國法規資料庫：增訂並修正就業保險法條文（115-12-02公布）",
+          "url": "https://law.moj.gov.tw/News/NewsDetail.aspx?msgid=200814"
         }
       ],
       "appliesTo": "就業保險加保勞工、非自願離職者、65歲以上在職未領老年給付者、育兒留停勞工",
-      "isNew": false,
-      "addedAt": "2026-12-03",
-      "statusDetail": "passed",
-      "hrImpact": "fyi",
-      "summaryShort": "就保法三讀修正：失業給付等待期縮短至7天、取消65歲加保上限，但尚待總統公布與行政院訂定施行日期，目前還沒生效。",
-      "followUp": "需追蹤總統公布日期及行政院訂定之正式施行日，確認是否如媒體預估於2027年1月1日上路。"
+      "isNew": true,
+      "addedAt": "2026-12-14",
+      "statusDetail": "gazetted",
+      "hrImpact": "watch",
+      "summaryShort": "就保法修正已於2026年12月2日由總統正式公布：失業給付等待期縮短至7天、取消65歲加保上限，但施行日期仍待行政院另定，目前還沒生效。",
+      "followUp": "需追蹤行政院訂定之正式施行日，確認是否如媒體預估於2027年1月1日上路。",
+      "announcedAt": "2026-12-02"
     },
     {
       "id": "parental-leave-2026-12-04-1",
@@ -3661,7 +3666,7 @@
           "url": "https://ec.ltn.com.tw/article/breakingnews/5663279"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "prenotice",
       "hrImpact": "watch",
@@ -3691,7 +3696,7 @@
           "url": "https://ec.ltn.com.tw/article/breakingnews/5663279"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "prenotice",
       "hrImpact": "watch",
@@ -3718,7 +3723,7 @@
         }
       ],
       "appliesTo": "設籍台東縣滿一年、年滿70歲以上、一年內在國內實際居住合計滿183天者",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "policy",
       "hrImpact": "fyi",
@@ -3741,7 +3746,7 @@
           "url": "https://www.mol.gov.tw/1607/1632/1633/96643/"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "gazetted",
       "hrImpact": "watch",
@@ -3787,7 +3792,7 @@
       ],
       "appliesTo": "派遣事業單位、要派單位（含使用派遣人力的公司及政府機關）、派遣勞工",
       "penalty": "違反第17條之1第1項（簽約前面試/指定特定派遣勞工）：罰鍰新臺幣9萬元以上45萬元以下；未依第17條之1第7項期限發給退休金或資遣費：罰鍰新臺幣30萬元以上150萬元以下，且可按次處罰。第22條之1（欠薪代付）、第63條之1（職災連帶責任）屬民事連帶責任，法條未另訂行政罰鍰。",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "effective",
       "hrImpact": "action",
@@ -3814,7 +3819,7 @@
         }
       ],
       "appliesTo": "運用派遣、承攬人力的要派單位（含政府機關）",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "policy",
       "hrImpact": "action",
@@ -3840,7 +3845,7 @@
         }
       ],
       "appliesTo": "實際面試、指揮監督派遣勞工的要派單位（含政府機關）",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "effective",
       "hrImpact": "fyi",
@@ -3873,7 +3878,7 @@
       ],
       "appliesTo": "國內所有雇主（透過人力銀行或自行刊登徵才廣告、招募員工時）",
       "penalty": "新台幣6萬元以上、30萬元以下罰鍰（就業服務法第67條第1項）",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "effective",
       "hrImpact": "action",
@@ -3904,7 +3909,7 @@
       ],
       "appliesTo": "修法通過並施行後適用所有雇主招募職缺（目前尚未生效）",
       "penalty": "目前報導皆未提及修改罰則金額，暫沿用現行就業服務法第67條第1項規定（新台幣6萬元以上、30萬元以下罰鍰）",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "study",
       "hrImpact": "watch",
@@ -3929,7 +3934,7 @@
           "url": "https://blog.104.com.tw/?p=15537"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "effective",
       "hrImpact": "fyi",
@@ -3951,7 +3956,7 @@
         }
       ],
       "appliesTo": "受僱時已年滿65歲的勞工及其雇主",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "effective",
       "hrImpact": "action",
@@ -3979,7 +3984,7 @@
         }
       ],
       "appliesTo": "僱用3人以上的民營事業單位、團體、私立學校，繼續僱用屆齡65歲的員工",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "policy",
       "hrImpact": "fyi",
@@ -4002,7 +4007,7 @@
         }
       ],
       "appliesTo": "55歲以上（含65歲以上）部分工時再就業的中高齡及高齡勞工",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "policy",
       "hrImpact": "fyi",
@@ -4024,7 +4029,7 @@
         }
       ],
       "appliesTo": "退休後再受僱的中高齡/高齡勞工及其雇主",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-08",
       "statusDetail": "effective",
       "hrImpact": "action",
