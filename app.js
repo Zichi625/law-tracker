@@ -1,3 +1,7 @@
+function trackEvent(name, params) {
+  if (typeof gtag === 'function') gtag('event', name, params || {});
+}
+
 function updatePageMeta(title, description) {
   if (title) document.title = title;
   if (!description) return;
@@ -277,6 +281,7 @@ function renderScenarioPage(data) {
   }
 
   document.getElementById('scenario-title').textContent = scenario.question;
+  trackEvent('scenario_view', { scenario_id: scenario.id, scenario_label: scenario.question });
   updatePageMeta(
     `${scenario.question}｜職場勞基法情境速查`,
     (scenario.qa && scenario.qa[0] && scenario.qa[0].a) || scenario.question
@@ -489,6 +494,7 @@ function renderAnnualLeaveToolPage() {
     }
 
     renderAnnualLeaveResult(resultPanel, result);
+    trackEvent('tool_use', { tool_name: 'annual_leave' });
   });
 }
 
@@ -610,6 +616,7 @@ function renderSeveranceToolPage() {
     }
 
     renderSeveranceResult(resultPanel, result);
+    trackEvent('tool_use', { tool_name: 'severance' });
   });
 }
 
@@ -728,6 +735,7 @@ function renderOvertimeToolPage() {
     }
 
     renderOvertimeResult(resultPanel, result);
+    trackEvent('tool_use', { tool_name: 'overtime' });
   });
 }
 
@@ -866,6 +874,7 @@ function renderCheckupToolPage(siteData) {
     }
     renderCheckupResult(resultPanel, checkupData, answers, siteData.categories);
     resultPanel.scrollIntoView({ behavior: 'smooth' });
+    trackEvent('tool_use', { tool_name: 'checkup' });
   });
 }
 
@@ -1076,6 +1085,7 @@ function renderMythFilters(container, myths) {
       document.querySelectorAll('#myths-grid .myth-card').forEach(card => {
         card.hidden = label !== '全部' && card.dataset.topic !== label;
       });
+      trackEvent('myth_filter', { topic: label });
     });
     group.appendChild(chip);
   });
@@ -1519,6 +1529,7 @@ function renderGuideFlow(guide, answers, stepIndex) {
   if (stepIndex >= visibleQuestions.length) {
     createGuideProgress(progressContainer, visibleQuestions.length + 1, visibleQuestions.length);
     renderGuideResult(bodyContainer, guide, answers, visibleQuestions);
+    trackEvent('guide_complete', { guide_id: guide.id, guide_title: guide.title });
     return;
   }
 
@@ -2353,6 +2364,9 @@ function renderScenarioSearchResults(container, matches) {
       link.href = `category.html?cat=${encodeURIComponent(entry.id)}`;
       link.textContent = `相關分類：${entry.label}`;
     }
+    link.addEventListener('click', () => {
+      trackEvent('search_result_click', { result_type: entry.type, result_id: entry.id, result_label: entry.label });
+    });
     container.appendChild(link);
   });
 }
@@ -2502,6 +2516,7 @@ function renderOverviewPage(data) {
   const scenarioSearchResults = document.getElementById('scenario-search-results');
   if (scenarioSearchInput && scenarioSearchResults) {
     const scenarioSearchIndex = buildScenarioSearchIndex(data);
+    let searchTrackTimer = null;
     const runScenarioSearch = () => {
       const query = scenarioSearchInput.value.trim();
       if (!query) {
@@ -2512,6 +2527,12 @@ function renderOverviewPage(data) {
       scenarioSearchResults.hidden = false;
       const matches = findClosestMatches(query, scenarioSearchIndex, SCENARIO_SEARCH_MAX_RESULTS);
       renderScenarioSearchResults(scenarioSearchResults, matches);
+      if (query.length >= 2) {
+        clearTimeout(searchTrackTimer);
+        searchTrackTimer = setTimeout(() => {
+          trackEvent('search', { search_term: query, result_count: matches.length });
+        }, 800);
+      }
     };
     scenarioSearchInput.addEventListener('input', runScenarioSearch);
 
