@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-18",
+  "lastRefreshedAt": "2026-12-21",
   "bigGroups": [
     {
       "id": "leave",
@@ -4070,7 +4070,7 @@
         }
       ],
       "appliesTo": "適用性別平等工作法的受僱者與雇主；津貼適用參加就業保險的受僱者",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "gazetted",
       "hrImpact": "watch",
@@ -4109,7 +4109,7 @@
       ],
       "appliesTo": "適用性別平等工作法的受僱者與雇主",
       "penalty": "依勞動部Q&A：產假薪資未依勞基法第50條第2項給付，依勞基法第78條第2項罰9萬至45萬元；拒絕給產假依性工法第38條罰2萬至30萬元。",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "gazetted",
       "hrImpact": "watch",
@@ -4141,7 +4141,7 @@
         }
       ],
       "appliesTo": "辦理托兒設施或托兒措施的雇主",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "prenotice",
       "hrImpact": "watch",
@@ -4169,7 +4169,7 @@
         }
       ],
       "appliesTo": "在招募、考核、管理等環節使用AI的雇主，以及受影響的求職者與勞工",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "policy",
       "hrImpact": "fyi",
@@ -4194,7 +4194,7 @@
           "url": "https://ec.ltn.com.tw/article/breakingnews/5661582"
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "effective",
       "hrImpact": "fyi",
@@ -4227,7 +4227,7 @@
         }
       ],
       "appliesTo": "發生勞資爭議、申請法律扶助或生活費用扶助的勞工",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "gazetted",
       "hrImpact": "watch",
@@ -4252,7 +4252,7 @@
         }
       ],
       "appliesTo": "全民健保第一類至第三類被保險人及其投保單位",
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-18",
       "statusDetail": "prenotice",
       "hrImpact": "watch",
